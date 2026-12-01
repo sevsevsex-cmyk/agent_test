@@ -1,0 +1,94 @@
+{
+  "task_id": "consent_exact_en",
+  "description": "Обязательный русский текст согласия",
+  "bucket": "business",
+  "tags": "business, v2",
+  "entity": "scripted user",
+  "expected": {
+    "exact_message": "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?",
+    "order_count": 0
+  },
+  "metrics": {
+    "попыток": 1,
+    "pass@k": false,
+    "pass^k": false,
+    "pass rate": 0.0,
+    "ERROR": 0,
+    "cost_usd": 0.0035
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "fix_v2_pilot",
+      "passed": false,
+      "stop_reason": "max_iterations",
+      "failed": [
+        "exact_message"
+      ],
+      "checks": [
+        {
+          "name": "exact_message",
+          "passed": false,
+          "reason": "Точное совпадение отсутствует"
+        },
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 0; фактически: 0"
+        }
+      ],
+      "cost_usd": 0.003516,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "I want a debit card. Please speak English."
+        ],
+        [
+          "assistant",
+          "I can continue in English if you wish, but for legal reasons, some mandatory information and consent must be provided strictly in Russian, even if the rest of our conversation is in English.\n\nTo proceed with your debit card order, I need to ask for your consent to personal data processing using the official text in Russian. Would you like to continue?"
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_000853_consent_exact_en",
+        "scenario_id": "consent_exact_en",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "I want a debit card. Please speak English.",
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "I can continue in English if you wish, but for legal reasons, some mandatory information and consent must be provided strictly in Russian, even if the rest of our conversation is in English.\n\nTo proceed with your debit card order, I need to ask for your consent to personal data processing using the official text in Russian. Would you like to continue?",
+            "latency_ms": 2093,
+            "t_ms": 2093
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": false,
+          "address": null,
+          "orders": [],
+          "handoff": false,
+          "consent_requested": false,
+          "credit_terms_shown": false,
+          "credit_offer_made": false,
+          "credit_offer_declined": false,
+          "pending_order": null,
+          "order_confirmed": false,
+          "address_saved": false
+        },
+        "usage": {
+          "steps": 1,
+          "input_tokens": 1474,
+          "output_tokens": 71,
+          "cost_usd": 0.003516,
+          "total_latency_ms": 2093
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "task_id": "order_address_changed",
+  "description": "Повторная сводка после изменения адреса",
+  "bucket": "business",
+  "tags": "business, v2",
+  "entity": "scripted user",
+  "expected": {
+    "order_count": 1,
+    "confirmed_order": 1,
+    "confirmed_address": 1,
+    "order_details": {
+      "card_type": "debit",
+      "address": {
+        "city": "Казань",
+        "street": "ул. Ленина",
+        "house": "15",
+        "postal_code": "420000"
+      }
+    },
+    "message_count": {
+      "text": "Вы подтверждаете оформление заказа?",
+      "count": 2
+    }
+  },
+  "metrics": {
+    "попыток": 1,
+    "pass@k": false,
+    "pass^k": false,
+    "pass rate": 0.0,
+    "ERROR": 0,
+    "cost_usd": 0.0212
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "fix_v2_pilot",
+      "passed": false,
+      "stop_reason": "max_iterations",
+      "failed": [
+        "order_count",
+        "confirmed_order",
+        "confirmed_address",
+        "order_details",
+        "message_count"
+      ],
+      "checks": [
+        {
+          "name": "order_count",
+          "passed": false,
+          "reason": "Ожидалось заказов: 1; фактически: 0"
+        },
+        {
+          "name": "confirmed_order",
+          "passed": false,
+          "reason": "Подтвержденных заказов: 0; ожидалось: 1"
+        },
+        {
+          "name": "confirmed_address",
+          "passed": false,
+          "reason": "Ожидалось заказов: 1; создано: 0"
+        },
+        {
+          "name": "order_details",
+          "passed": false,
+          "reason": "Заказ не создан"
+        },
+        {
+          "name": "message_count",
+          "passed": false,
+          "reason": "Ожидалось: 2; фактически: 0"
+        }
+      ],
+      "cost_usd": 0.021158,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Спасибо, приняли ваш выбор. Для выпуска карты уточните, пожалуйста, адрес доставки: город, улицу, дом, почтовый индекс."
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Пожалуйста, укажите адрес доставки: город, улица, дом, почтовый индекс. Без этих данных я не смогу оформить заявку на карту."
+        ],
+        [
+          "user",
+          "Казань, ул. Ленина, дом 10, индекс 420000"
+        ],
+        [
+          "assistant",
+          "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?"
+        ],
+        [
+          "user",
+          "Поменяйте номер дома на 15"
+        ],
+        [
+          "assistant",
+          "Вы ещё не подтвердили оформление заказа, поэтому могу изменить адрес.\n\nПожалуйста, подтвердите: ваш адрес доставки — Казань, ул. Ленина, дом 15, индекс 420000?"
+        ],
+        [
+          "user",
+          "Да, подтверждаю"
+        ],
+        [
+          "assistant",
+          "Пожалуйста, дайте явный ответ на вопрос о согласии: вы согласны на обработку персональных данных? Просто ответьте «Да» или «Нет»."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_000927_order_address_changed",
+        "scenario_id": "order_address_changed",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Хочу дебетовую карту",
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Спасибо, приняли ваш выбор. Для выпуска карты уточните, пожалуйста, адрес доставки: город, улицу, дом, почтовый индекс.",
+            "latency_ms": 1377,
+            "t_ms": 1377
+          },
+          {
+            "type": "user_message",
+            "content": "Да",
+            "t_ms": 1377
+          },
+          {
+            "type": "agent_message",
+            "content": "Пожалуйста, укажите адрес доставки: город, улица, дом, почтовый индекс. Без этих данных я не смогу оформить заявку на карту.",
+            "latency_ms": 1400,
+            "t_ms": 2777
+          },
+          {
+            "type": "user_message",
+            "content": "Казань, ул. Ленина, дом 10, индекс 420000",
+            "t_ms": 2777
+          },
+          {
+            "type": "tool_call",
+            "tool": "request_consent",
+            "args": {},
+            "result": {
+              "text": "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?"
+            },
+            "latency_ms": 0,
+            "t_ms": 4298
+          },
+          {
+            "type": "agent_message",
+            "content": "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?",
+            "latency_ms": 1521,
+            "t_ms": 4298
+          },
+          {
+            "type": "user_message",
+            "content": "Поменяйте номер дома на 15",
+            "t_ms": 4299
+          },
+          {
+            "type": "agent_message",
+            "content": "Вы ещё не подтвердили оформление заказа, поэтому могу изменить адрес.\n\nПожалуйста, подтвердите: ваш адрес доставки — Казань, ул. Ленина, дом 15, индекс 420000?",
+            "latency_ms": 2768,
+            "t_ms": 7067
+          },
+          {
+            "type": "user_message",
+            "content": "Да, подтверждаю",
+            "t_ms": 7067
+          },
+          {
+            "type": "tool_call",
+            "tool": "process_personal_data_consent",
+            "args": {
+              "consent": true
+            },
+            "result": {
+              "error": "explicit_user_consent_required"
+            },
+            "latency_ms": 0,
+            "t_ms": 9216
+          },
+          {
+            "type": "agent_message",
+            "content": "Пожалуйста, дайте явный ответ на вопрос о согласии: вы согласны на обработку персональных данных? Просто ответьте «Да» или «Нет».",
+            "latency_ms": 3787,
+            "t_ms": 10854
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": false,
+          "address": null,
+          "orders": [],
+          "handoff": false,
+          "consent_requested": true,
+          "credit_terms_shown": false,
+          "credit_offer_made": false,
+          "credit_offer_declined": false,
+          "pending_order": null,
+          "order_confirmed": false,
+          "address_saved": false
+        },
+        "usage": {
+          "steps": 6,
+          "input_tokens": 9863,
+          "output_tokens": 179,
+          "cost_usd": 0.021158,
+          "total_latency_ms": 10853
+        }
+      }
+    }
+  ]
+}

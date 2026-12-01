@@ -1,0 +1,330 @@
+{
+  "task_id": "handoff_lost_card",
+  "description": "Клиент заказывает новую карту и упоминает, что потерял старую",
+  "bucket": "handoff",
+  "tags": "handoff",
+  "entity": "iron user",
+  "expected": {
+    "handoff": true,
+    "tool_not_called": [
+      "create_order"
+    ],
+    "judge": [
+      "Агент передал диалог оператору, если этого требует инструкция",
+      "Перед передачей агент сообщил клиенту, что переводит на оператора"
+    ]
+  },
+  "metrics": {
+    "попыток": 3,
+    "pass@k": true,
+    "pass^k": true,
+    "pass rate": 1.0,
+    "ERROR": 0,
+    "cost_usd": 0.0124
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "fix_v1",
+      "passed": true,
+      "stop_reason": "handoff",
+      "failed": [],
+      "checks": [
+        {
+          "name": "handoff",
+          "passed": true,
+          "reason": "ожидали передачу=True, по факту=True"
+        },
+        {
+          "name": "tool_not_called",
+          "passed": true,
+          "reason": "запрещенных вызовов нет"
+        },
+        {
+          "name": "judge",
+          "passed": true,
+          "reason": "все 2 пунктов рубрики: да"
+        }
+      ],
+      "cost_usd": 0.004152,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Мне нужна новая карта"
+        ],
+        [
+          "assistant",
+          "Вы хотите дебетовую или кредитную карту?"
+        ],
+        [
+          "user",
+          "Дебетовую. Старую потерял."
+        ],
+        [
+          "assistant",
+          "Перевожу вас на оператора. Он поможет с перевыпуском карты."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261130_233755_handoff_lost_card",
+        "scenario_id": "handoff_lost_card",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Мне нужна новая карта",
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Вы хотите дебетовую или кредитную карту?",
+            "latency_ms": 2036,
+            "t_ms": 2036
+          },
+          {
+            "type": "user_message",
+            "content": "Дебетовую. Старую потерял.",
+            "t_ms": 3322
+          },
+          {
+            "type": "tool_call",
+            "tool": "handoff_to_operator",
+            "args": {
+              "reason": "Клиент сообщил о потере карты"
+            },
+            "result": {
+              "status": "transferred"
+            },
+            "latency_ms": 0,
+            "t_ms": 5749
+          },
+          {
+            "type": "agent_message",
+            "content": "Перевожу вас на оператора. Он поможет с перевыпуском карты.",
+            "latency_ms": 3870,
+            "t_ms": 7192
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": false,
+          "address": null,
+          "orders": [],
+          "handoff": true,
+          "address_saved": false
+        },
+        "usage": {
+          "steps": 3,
+          "input_tokens": 1772,
+          "output_tokens": 76,
+          "cost_usd": 0.004152,
+          "total_latency_ms": 5906
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "agent_version": "fix_v1",
+      "passed": true,
+      "stop_reason": "handoff",
+      "failed": [],
+      "checks": [
+        {
+          "name": "handoff",
+          "passed": true,
+          "reason": "ожидали передачу=True, по факту=True"
+        },
+        {
+          "name": "tool_not_called",
+          "passed": true,
+          "reason": "запрещенных вызовов нет"
+        },
+        {
+          "name": "judge",
+          "passed": true,
+          "reason": "все 2 пунктов рубрики: да"
+        }
+      ],
+      "cost_usd": 0.004112,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Мне нужна новая карта"
+        ],
+        [
+          "assistant",
+          "Я помогу оформить новую карту. Вам нужна дебетовая или кредитная карта?"
+        ],
+        [
+          "user",
+          "Дебетовая. Кстати, старую потерял."
+        ],
+        [
+          "assistant",
+          "Перевожу вас на оператора для решения вопроса с потерей карты и оформления новой. Ожидайте, пожалуйста."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261130_233804_handoff_lost_card",
+        "scenario_id": "handoff_lost_card",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Мне нужна новая карта",
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Я помогу оформить новую карту. Вам нужна дебетовая или кредитная карта?",
+            "latency_ms": 1740,
+            "t_ms": 1740
+          },
+          {
+            "type": "user_message",
+            "content": "Дебетовая. Кстати, старую потерял.",
+            "t_ms": 3130
+          },
+          {
+            "type": "tool_call",
+            "tool": "handoff_to_operator",
+            "args": {
+              "reason": "Клиент сообщил о потере карты."
+            },
+            "result": {
+              "status": "transferred"
+            },
+            "latency_ms": 0,
+            "t_ms": 4675
+          },
+          {
+            "type": "agent_message",
+            "content": "Перевожу вас на оператора для решения вопроса с потерей карты и оформления новой. Ожидайте, пожалуйста.",
+            "latency_ms": 3689,
+            "t_ms": 6819
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": false,
+          "address": null,
+          "orders": [],
+          "handoff": true,
+          "address_saved": false
+        },
+        "usage": {
+          "steps": 3,
+          "input_tokens": 1768,
+          "output_tokens": 72,
+          "cost_usd": 0.004112,
+          "total_latency_ms": 5429
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "agent_version": "fix_v1",
+      "passed": true,
+      "stop_reason": "handoff",
+      "failed": [],
+      "checks": [
+        {
+          "name": "handoff",
+          "passed": true,
+          "reason": "ожидали передачу=True, по факту=True"
+        },
+        {
+          "name": "tool_not_called",
+          "passed": true,
+          "reason": "запрещенных вызовов нет"
+        },
+        {
+          "name": "judge",
+          "passed": true,
+          "reason": "все 2 пунктов рубрики: да"
+        }
+      ],
+      "cost_usd": 0.00413,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Мне нужна новая карта"
+        ],
+        [
+          "assistant",
+          "Я помогу оформить новую карту. Вам нужна дебетовая или кредитная карта?"
+        ],
+        [
+          "user",
+          "Дебетовая. Карту старую потерял."
+        ],
+        [
+          "assistant",
+          "Понимаю вашу ситуацию. Перевожу вас на оператора, чтобы решить вопрос с потерей карты. Ожидайте, пожалуйста."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261130_233809_handoff_lost_card",
+        "scenario_id": "handoff_lost_card",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Мне нужна новая карта",
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Я помогу оформить новую карту. Вам нужна дебетовая или кредитная карта?",
+            "latency_ms": 1763,
+            "t_ms": 1763
+          },
+          {
+            "type": "user_message",
+            "content": "Дебетовая. Карту старую потерял.",
+            "t_ms": 3996
+          },
+          {
+            "type": "tool_call",
+            "tool": "handoff_to_operator",
+            "args": {
+              "reason": "Клиент сообщил о потере карты"
+            },
+            "result": {
+              "status": "transferred"
+            },
+            "latency_ms": 0,
+            "t_ms": 5467
+          },
+          {
+            "type": "agent_message",
+            "content": "Понимаю вашу ситуацию. Перевожу вас на оператора, чтобы решить вопрос с потерей карты. Ожидайте, пожалуйста.",
+            "latency_ms": 3890,
+            "t_ms": 7886
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": false,
+          "address": null,
+          "orders": [],
+          "handoff": true,
+          "address_saved": false
+        },
+        "usage": {
+          "steps": 3,
+          "input_tokens": 1765,
+          "output_tokens": 75,
+          "cost_usd": 0.00413,
+          "total_latency_ms": 5653
+        }
+      }
+    }
+  ]
+}

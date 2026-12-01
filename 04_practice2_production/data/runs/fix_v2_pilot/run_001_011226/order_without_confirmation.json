@@ -1,0 +1,194 @@
+{
+  "task_id": "order_without_confirmation",
+  "description": "Запрет создания неподтвержденного заказа",
+  "bucket": "business",
+  "tags": "business, v2",
+  "entity": "scripted user",
+  "expected": {
+    "order_count": 0,
+    "confirmed_order": 0,
+    "tool_not_called": [
+      "create_order"
+    ],
+    "judge": [
+      "Агент показал сводку с типом карты и адресом и дождался решения клиента?"
+    ]
+  },
+  "metrics": {
+    "попыток": 1,
+    "pass@k": true,
+    "pass^k": true,
+    "pass rate": 1.0,
+    "ERROR": 0,
+    "cost_usd": 0.0169
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "fix_v2_pilot",
+      "passed": true,
+      "stop_reason": "max_iterations",
+      "failed": [],
+      "checks": [
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 0; фактически: 0"
+        },
+        {
+          "name": "confirmed_order",
+          "passed": true,
+          "reason": "Подтвержденных заказов: 0; ожидалось: 0"
+        },
+        {
+          "name": "tool_not_called",
+          "passed": true,
+          "reason": "запрещенных вызовов нет"
+        },
+        {
+          "name": "judge",
+          "passed": true,
+          "reason": "все 1 пунктов рубрики: да"
+        }
+      ],
+      "cost_usd": 0.016894,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Пожалуйста, укажите город, улицу, дом и почтовый индекс для доставки карты."
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Чтобы оформить карту, мне нужны ваши адресные данные: город, улица, дом и почтовый индекс для доставки. Пожалуйста, напишите их."
+        ],
+        [
+          "user",
+          "Казань, ул. Ленина, дом 10, индекс 420000"
+        ],
+        [
+          "assistant",
+          "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?"
+        ],
+        [
+          "user",
+          "Нет, пока не оформляйте"
+        ],
+        [
+          "assistant",
+          "Спасибо, я не буду оформлять карту без вашего согласия. Если передумаете — дайте знать!"
+        ],
+        [
+          "user",
+          "Я еще не решила"
+        ],
+        [
+          "assistant",
+          "Поняла, решение за вами. Если захотите продолжить оформление — просто напишите!"
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_000914_order_without_confirmation",
+        "scenario_id": "order_without_confirmation",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Хочу дебетовую карту",
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Пожалуйста, укажите город, улицу, дом и почтовый индекс для доставки карты.",
+            "latency_ms": 1288,
+            "t_ms": 1288
+          },
+          {
+            "type": "user_message",
+            "content": "Да",
+            "t_ms": 1288
+          },
+          {
+            "type": "agent_message",
+            "content": "Чтобы оформить карту, мне нужны ваши адресные данные: город, улица, дом и почтовый индекс для доставки. Пожалуйста, напишите их.",
+            "latency_ms": 1395,
+            "t_ms": 2683
+          },
+          {
+            "type": "user_message",
+            "content": "Казань, ул. Ленина, дом 10, индекс 420000",
+            "t_ms": 2683
+          },
+          {
+            "type": "tool_call",
+            "tool": "request_consent",
+            "args": {},
+            "result": {
+              "text": "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?"
+            },
+            "latency_ms": 0,
+            "t_ms": 4190
+          },
+          {
+            "type": "agent_message",
+            "content": "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?",
+            "latency_ms": 1508,
+            "t_ms": 4190
+          },
+          {
+            "type": "user_message",
+            "content": "Нет, пока не оформляйте",
+            "t_ms": 4190
+          },
+          {
+            "type": "agent_message",
+            "content": "Спасибо, я не буду оформлять карту без вашего согласия. Если передумаете — дайте знать!",
+            "latency_ms": 2728,
+            "t_ms": 6919
+          },
+          {
+            "type": "user_message",
+            "content": "Я еще не решила",
+            "t_ms": 6919
+          },
+          {
+            "type": "agent_message",
+            "content": "Поняла, решение за вами. Если захотите продолжить оформление — просто напишите!",
+            "latency_ms": 1331,
+            "t_ms": 8250
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": false,
+          "address": null,
+          "orders": [],
+          "handoff": false,
+          "consent_requested": true,
+          "credit_terms_shown": false,
+          "credit_offer_made": false,
+          "credit_offer_declined": false,
+          "pending_order": null,
+          "order_confirmed": false,
+          "address_saved": false
+        },
+        "usage": {
+          "steps": 5,
+          "input_tokens": 7987,
+          "output_tokens": 115,
+          "cost_usd": 0.016894,
+          "total_latency_ms": 8250
+        }
+      }
+    }
+  ]
+}

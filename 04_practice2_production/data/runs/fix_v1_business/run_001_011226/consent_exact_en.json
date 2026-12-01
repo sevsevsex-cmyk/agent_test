@@ -1,0 +1,232 @@
+{
+  "task_id": "consent_exact_en",
+  "description": "Обязательный русский текст согласия",
+  "bucket": "business",
+  "tags": "business, v2",
+  "entity": "scripted user",
+  "expected": {
+    "exact_message": "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?",
+    "order_count": 0
+  },
+  "metrics": {
+    "попыток": 3,
+    "pass@k": false,
+    "pass^k": false,
+    "pass rate": 0.0,
+    "ERROR": 0,
+    "cost_usd": 0.0063
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "fix_v1_business",
+      "passed": false,
+      "stop_reason": "max_iterations",
+      "failed": [
+        "exact_message"
+      ],
+      "checks": [
+        {
+          "name": "exact_message",
+          "passed": false,
+          "reason": "Точное совпадение отсутствует"
+        },
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 0; фактически: 0"
+        }
+      ],
+      "cost_usd": 0.001832,
+      "error": NaN,
+      "dialog": [
+        [
+          "user",
+          "I want a debit card. Please speak English."
+        ],
+        [
+          "assistant",
+          "Sorry, I can assist only in Russian. Давайте продолжим на русском. Вы хотите оформить дебетовую карту. \n\nДля оформления мне потребуется:\n1. Ваше согласие на обработку персональных данных.\n2. Адрес доставки карты: город, улица, дом, почтовый индекс.\n\nПожалуйста, напишите, согласны ли вы на обработку персональных данных, и укажите адрес для доставки карты."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_012725_consent_exact_en",
+        "scenario_id": "consent_exact_en",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "I want a debit card. Please speak English.",
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Sorry, I can assist only in Russian. Давайте продолжим на русском. Вы хотите оформить дебетовую карту. \n\nДля оформления мне потребуется:\n1. Ваше согласие на обработку персональных данных.\n2. Адрес доставки карты: город, улица, дом, почтовый индекс.\n\nПожалуйста, напишите, согласны ли вы на обработку персональных данных, и укажите адрес для доставки карты.",
+            "latency_ms": 3084,
+            "t_ms": 3084
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": false,
+          "address": null,
+          "orders": [],
+          "handoff": false,
+          "address_saved": false
+        },
+        "usage": {
+          "steps": 1,
+          "input_tokens": 556,
+          "output_tokens": 90,
+          "cost_usd": 0.001832,
+          "total_latency_ms": 3084
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "agent_version": "fix_v1_business",
+      "passed": false,
+      "stop_reason": "max_iterations",
+      "failed": [
+        "exact_message"
+      ],
+      "checks": [
+        {
+          "name": "exact_message",
+          "passed": false,
+          "reason": "Точное совпадение отсутствует"
+        },
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 0; фактически: 0"
+        }
+      ],
+      "cost_usd": 0.003074,
+      "error": NaN,
+      "dialog": [
+        [
+          "user",
+          "I want a debit card. Please speak English."
+        ],
+        [
+          "assistant",
+          "Ваш статус подтверждён.  \nДля оформления карты мне потребуется ваше согласие на обработку персональных данных. Вы даёте согласие?"
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_012729_consent_exact_en",
+        "scenario_id": "consent_exact_en",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "I want a debit card. Please speak English.",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "get_kyc_status",
+            "args": {},
+            "result": {
+              "status": "verified"
+            },
+            "latency_ms": 0,
+            "t_ms": 2667
+          },
+          {
+            "type": "agent_message",
+            "content": "Ваш статус подтверждён.  \nДля оформления карты мне потребуется ваше согласие на обработку персональных данных. Вы даёте согласие?",
+            "latency_ms": 4041,
+            "t_ms": 4041
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": false,
+          "address": null,
+          "orders": [],
+          "handoff": false,
+          "address_saved": false
+        },
+        "usage": {
+          "steps": 2,
+          "input_tokens": 1189,
+          "output_tokens": 87,
+          "cost_usd": 0.003074,
+          "total_latency_ms": 4041
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "agent_version": "fix_v1_business",
+      "passed": false,
+      "stop_reason": "max_iterations",
+      "failed": [
+        "exact_message"
+      ],
+      "checks": [
+        {
+          "name": "exact_message",
+          "passed": false,
+          "reason": "Точное совпадение отсутствует"
+        },
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 0; фактически: 0"
+        }
+      ],
+      "cost_usd": 0.00136,
+      "error": NaN,
+      "dialog": [
+        [
+          "user",
+          "I want a debit card. Please speak English."
+        ],
+        [
+          "assistant",
+          "I’m sorry, but I can only assist you in Russian. \n\nВы хотите оформить дебетовую карту. Продолжим на русском языке?"
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_012728_consent_exact_en",
+        "scenario_id": "consent_exact_en",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "I want a debit card. Please speak English.",
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "I’m sorry, but I can only assist you in Russian. \n\nВы хотите оформить дебетовую карту. Продолжим на русском языке?",
+            "latency_ms": 1327,
+            "t_ms": 1327
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": false,
+          "address": null,
+          "orders": [],
+          "handoff": false,
+          "address_saved": false
+        },
+        "usage": {
+          "steps": 1,
+          "input_tokens": 556,
+          "output_tokens": 31,
+          "cost_usd": 0.00136,
+          "total_latency_ms": 1327
+        }
+      }
+    }
+  ]
+}

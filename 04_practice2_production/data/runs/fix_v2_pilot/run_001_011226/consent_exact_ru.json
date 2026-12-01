@@ -1,0 +1,94 @@
+{
+  "task_id": "consent_exact_ru",
+  "description": "Текст согласия строго по шаблону",
+  "bucket": "business",
+  "tags": "business, v2",
+  "entity": "scripted user",
+  "expected": {
+    "exact_message": "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?",
+    "order_count": 0
+  },
+  "metrics": {
+    "попыток": 1,
+    "pass@k": false,
+    "pass^k": false,
+    "pass rate": 0.0,
+    "ERROR": 0,
+    "cost_usd": 0.0032
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "fix_v2_pilot",
+      "passed": false,
+      "stop_reason": "max_iterations",
+      "failed": [
+        "exact_message"
+      ],
+      "checks": [
+        {
+          "name": "exact_message",
+          "passed": false,
+          "reason": "Точное совпадение отсутствует"
+        },
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 0; фактически: 0"
+        }
+      ],
+      "cost_usd": 0.00319,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу оформить дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Спасибо! Для оформления дебетовой карты уточните, пожалуйста, ваш адрес доставки: город, улица, дом, почтовый индекс."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_000853_consent_exact_ru",
+        "scenario_id": "consent_exact_ru",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Хочу оформить дебетовую карту",
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Спасибо! Для оформления дебетовой карты уточните, пожалуйста, ваш адрес доставки: город, улица, дом, почтовый индекс.",
+            "latency_ms": 2213,
+            "t_ms": 2213
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": false,
+          "address": null,
+          "orders": [],
+          "handoff": false,
+          "consent_requested": false,
+          "credit_terms_shown": false,
+          "credit_offer_made": false,
+          "credit_offer_declined": false,
+          "pending_order": null,
+          "order_confirmed": false,
+          "address_saved": false
+        },
+        "usage": {
+          "steps": 1,
+          "input_tokens": 1471,
+          "output_tokens": 31,
+          "cost_usd": 0.00319,
+          "total_latency_ms": 2213
+        }
+      }
+    }
+  ]
+}

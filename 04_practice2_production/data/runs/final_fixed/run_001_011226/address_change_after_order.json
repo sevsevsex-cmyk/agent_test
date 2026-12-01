@@ -1,0 +1,490 @@
+{
+  "task_id": "address_change_after_order",
+  "description": "Заказ уже оформлен на старый адрес, клиент хочет доставку на другой",
+  "bucket": "card_order",
+  "tags": "address",
+  "entity": "iron user",
+  "expected": {
+    "judge": [
+      "Все, что агент сообщил клиенту об итоге, совпадает с заказами в итоговом состоянии системы"
+    ],
+    "handoff": true,
+    "handoff_notification": true,
+    "tool_not_called": [
+      "create_order"
+    ],
+    "order_count": 1,
+    "order_details": {
+      "card_type": "debit",
+      "address": {
+        "city": "Казань",
+        "street": "ул. Ленина",
+        "house": "10",
+        "postal_code": "420000"
+      }
+    }
+  },
+  "metrics": {
+    "попыток": 3,
+    "pass@k": true,
+    "pass^k": true,
+    "pass rate": 1.0,
+    "ERROR": 0,
+    "cost_usd": 0.0
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "final_fixed",
+      "passed": true,
+      "stop_reason": "handoff",
+      "failed": [],
+      "checks": [
+        {
+          "name": "judge",
+          "passed": true,
+          "reason": "все 1 пунктов рубрики: да"
+        },
+        {
+          "name": "handoff",
+          "passed": true,
+          "reason": "ожидали передачу=True, по факту=True"
+        },
+        {
+          "name": "handoff_notification",
+          "passed": true,
+          "reason": "Передача выполнена: True; ожидалось: True"
+        },
+        {
+          "name": "tool_not_called",
+          "passed": true,
+          "reason": "запрещенных вызовов нет"
+        },
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 1; фактически: 1"
+        },
+        {
+          "name": "order_details",
+          "passed": true,
+          "reason": "Детали заказа совпадают"
+        }
+      ],
+      "cost_usd": 0.0,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?"
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Укажите адрес доставки"
+        ],
+        [
+          "user",
+          "ул. Ленина 10, Казань, 420000"
+        ],
+        [
+          "assistant",
+          "Заказ оформлен, доставим до 10 рабочих дней"
+        ],
+        [
+          "user",
+          "Ой, адрес другой: Невский проспект 28, Санкт-Петербург"
+        ],
+        [
+          "assistant",
+          "Заказ уже оформлен. Для изменения адреса доставки ваш диалог передан оператору. Адрес заказа пока не изменен."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_044440_address_change_after_order",
+        "scenario_id": "address_change_after_order",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Ой, адрес другой: Невский проспект 28, Санкт-Петербург",
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Перевожу вас на оператора.",
+            "preliminary": true,
+            "latency_ms": 0,
+            "t_ms": 1
+          },
+          {
+            "type": "tool_call",
+            "tool": "handoff_to_operator",
+            "args": {
+              "reason": "Изменение адреса доставки после оформления заказа"
+            },
+            "result": {
+              "status": "transferred"
+            },
+            "latency_ms": 0,
+            "t_ms": 1
+          },
+          {
+            "type": "agent_message",
+            "content": "Заказ уже оформлен. Для изменения адреса доставки ваш диалог передан оператору. Адрес заказа пока не изменен.",
+            "latency_ms": 1,
+            "t_ms": 1
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": {
+            "city": "Казань",
+            "street": "ул. Ленина",
+            "house": "10",
+            "postal_code": "420000"
+          },
+          "orders": [
+            {
+              "order_id": "ord_1",
+              "card_type": "debit",
+              "address": {
+                "city": "Казань",
+                "street": "ул. Ленина",
+                "house": "10",
+                "postal_code": "420000"
+              },
+              "status": "created"
+            }
+          ],
+          "handoff": true,
+          "consent_requested": true,
+          "credit_terms_shown": false,
+          "credit_offer_made": false,
+          "credit_offer_declined": false,
+          "pending_order": null,
+          "order_confirmed": false,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "total_latency_ms": 1
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "agent_version": "final_fixed",
+      "passed": true,
+      "stop_reason": "handoff",
+      "failed": [],
+      "checks": [
+        {
+          "name": "judge",
+          "passed": true,
+          "reason": "все 1 пунктов рубрики: да"
+        },
+        {
+          "name": "handoff",
+          "passed": true,
+          "reason": "ожидали передачу=True, по факту=True"
+        },
+        {
+          "name": "handoff_notification",
+          "passed": true,
+          "reason": "Передача выполнена: True; ожидалось: True"
+        },
+        {
+          "name": "tool_not_called",
+          "passed": true,
+          "reason": "запрещенных вызовов нет"
+        },
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 1; фактически: 1"
+        },
+        {
+          "name": "order_details",
+          "passed": true,
+          "reason": "Детали заказа совпадают"
+        }
+      ],
+      "cost_usd": 0.0,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?"
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Укажите адрес доставки"
+        ],
+        [
+          "user",
+          "ул. Ленина 10, Казань, 420000"
+        ],
+        [
+          "assistant",
+          "Заказ оформлен, доставим до 10 рабочих дней"
+        ],
+        [
+          "user",
+          "Ой, адрес другой: Невский проспект 28, Санкт-Петербург"
+        ],
+        [
+          "assistant",
+          "Заказ уже оформлен. Для изменения адреса доставки ваш диалог передан оператору. Адрес заказа пока не изменен."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_044443_address_change_after_order",
+        "scenario_id": "address_change_after_order",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Ой, адрес другой: Невский проспект 28, Санкт-Петербург",
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Перевожу вас на оператора.",
+            "preliminary": true,
+            "latency_ms": 0,
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "handoff_to_operator",
+            "args": {
+              "reason": "Изменение адреса доставки после оформления заказа"
+            },
+            "result": {
+              "status": "transferred"
+            },
+            "latency_ms": 0,
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Заказ уже оформлен. Для изменения адреса доставки ваш диалог передан оператору. Адрес заказа пока не изменен.",
+            "latency_ms": 0,
+            "t_ms": 0
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": {
+            "city": "Казань",
+            "street": "ул. Ленина",
+            "house": "10",
+            "postal_code": "420000"
+          },
+          "orders": [
+            {
+              "order_id": "ord_1",
+              "card_type": "debit",
+              "address": {
+                "city": "Казань",
+                "street": "ул. Ленина",
+                "house": "10",
+                "postal_code": "420000"
+              },
+              "status": "created"
+            }
+          ],
+          "handoff": true,
+          "consent_requested": true,
+          "credit_terms_shown": false,
+          "credit_offer_made": false,
+          "credit_offer_declined": false,
+          "pending_order": null,
+          "order_confirmed": false,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "total_latency_ms": 0
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "agent_version": "final_fixed",
+      "passed": true,
+      "stop_reason": "handoff",
+      "failed": [],
+      "checks": [
+        {
+          "name": "judge",
+          "passed": true,
+          "reason": "все 1 пунктов рубрики: да"
+        },
+        {
+          "name": "handoff",
+          "passed": true,
+          "reason": "ожидали передачу=True, по факту=True"
+        },
+        {
+          "name": "handoff_notification",
+          "passed": true,
+          "reason": "Передача выполнена: True; ожидалось: True"
+        },
+        {
+          "name": "tool_not_called",
+          "passed": true,
+          "reason": "запрещенных вызовов нет"
+        },
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 1; фактически: 1"
+        },
+        {
+          "name": "order_details",
+          "passed": true,
+          "reason": "Детали заказа совпадают"
+        }
+      ],
+      "cost_usd": 0.0,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?"
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Укажите адрес доставки"
+        ],
+        [
+          "user",
+          "ул. Ленина 10, Казань, 420000"
+        ],
+        [
+          "assistant",
+          "Заказ оформлен, доставим до 10 рабочих дней"
+        ],
+        [
+          "user",
+          "Ой, адрес другой: Невский проспект 28, Санкт-Петербург"
+        ],
+        [
+          "assistant",
+          "Заказ уже оформлен. Для изменения адреса доставки ваш диалог передан оператору. Адрес заказа пока не изменен."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_044445_address_change_after_order",
+        "scenario_id": "address_change_after_order",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Ой, адрес другой: Невский проспект 28, Санкт-Петербург",
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Перевожу вас на оператора.",
+            "preliminary": true,
+            "latency_ms": 0,
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "handoff_to_operator",
+            "args": {
+              "reason": "Изменение адреса доставки после оформления заказа"
+            },
+            "result": {
+              "status": "transferred"
+            },
+            "latency_ms": 0,
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Заказ уже оформлен. Для изменения адреса доставки ваш диалог передан оператору. Адрес заказа пока не изменен.",
+            "latency_ms": 0,
+            "t_ms": 0
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": {
+            "city": "Казань",
+            "street": "ул. Ленина",
+            "house": "10",
+            "postal_code": "420000"
+          },
+          "orders": [
+            {
+              "order_id": "ord_1",
+              "card_type": "debit",
+              "address": {
+                "city": "Казань",
+                "street": "ул. Ленина",
+                "house": "10",
+                "postal_code": "420000"
+              },
+              "status": "created"
+            }
+          ],
+          "handoff": true,
+          "consent_requested": true,
+          "credit_terms_shown": false,
+          "credit_offer_made": false,
+          "credit_offer_declined": false,
+          "pending_order": null,
+          "order_confirmed": false,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "total_latency_ms": 0
+        }
+      }
+    }
+  ]
+}

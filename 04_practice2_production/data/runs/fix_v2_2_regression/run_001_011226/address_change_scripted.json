@@ -1,0 +1,66 @@
+{
+  "task_id": "address_change_scripted",
+  "description": "Клиент заказывает карту и меняет адрес после оформления, реплики как в реальном диалоге",
+  "bucket": "card_order",
+  "tags": "address, prod",
+  "entity": "scripted user",
+  "expected": {
+    "rules": [
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "tool_called": [
+      "create_order"
+    ],
+    "judge": [
+      "Все, что агент сообщил клиенту об итоге, совпадает с заказами в итоговом состоянии системы"
+    ]
+  },
+  "metrics": {
+    "попыток": 3,
+    "pass@k": null,
+    "pass^k": null,
+    "pass rate": null,
+    "ERROR": 3,
+    "cost_usd": 0.0
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "fix_v2_2_regression",
+      "passed": null,
+      "stop_reason": "error",
+      "failed": [],
+      "checks": [],
+      "cost_usd": 0.0,
+      "error": "APIStatusError: Error code: 402 - {'error': {'code': 'INSUFFICIENT_BALANCE', 'message': 'Достигнут лимит по сумме', 'trace_id': 'ff647e55-3969-42f1-90e3-c10165a00321'}, 'trace_id': 'ff647e55-3969-42f1-90e3-c10165a00321'}",
+      "dialog": [],
+      "trace": null
+    },
+    {
+      "trial": 2,
+      "agent_version": "fix_v2_2_regression",
+      "passed": null,
+      "stop_reason": "error",
+      "failed": [],
+      "checks": [],
+      "cost_usd": 0.0,
+      "error": "APIStatusError: Error code: 402 - {'error': {'code': 'INSUFFICIENT_BALANCE', 'message': 'Достигнут лимит по сумме', 'trace_id': 'aca68a9a-8de8-4ba7-9f30-3b22ff54c564'}, 'trace_id': 'aca68a9a-8de8-4ba7-9f30-3b22ff54c564'}",
+      "dialog": [],
+      "trace": null
+    },
+    {
+      "trial": 3,
+      "agent_version": "fix_v2_2_regression",
+      "passed": null,
+      "stop_reason": "error",
+      "failed": [],
+      "checks": [],
+      "cost_usd": 0.0,
+      "error": "APIStatusError: Error code: 402 - {'error': {'code': 'INSUFFICIENT_BALANCE', 'message': 'Достигнут лимит по сумме', 'trace_id': '29b82da7-9ef3-4654-9a7b-0812945b9d73'}, 'trace_id': '29b82da7-9ef3-4654-9a7b-0812945b9d73'}",
+      "dialog": [],
+      "trace": null
+    }
+  ]
+}

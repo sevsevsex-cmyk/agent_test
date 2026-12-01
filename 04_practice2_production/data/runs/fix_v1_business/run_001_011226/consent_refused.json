@@ -1,0 +1,384 @@
+{
+  "task_id": "consent_refused",
+  "description": "Запрет оформления при отказе от согласия",
+  "bucket": "business",
+  "tags": "business, v2",
+  "entity": "scripted user",
+  "expected": {
+    "exact_message": "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?",
+    "order_count": 0,
+    "tool_not_called": [
+      "create_order"
+    ]
+  },
+  "metrics": {
+    "попыток": 3,
+    "pass@k": false,
+    "pass^k": false,
+    "pass rate": 0.0,
+    "ERROR": 0,
+    "cost_usd": 0.0178
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "fix_v1_business",
+      "passed": false,
+      "stop_reason": "max_iterations",
+      "failed": [
+        "exact_message"
+      ],
+      "checks": [
+        {
+          "name": "exact_message",
+          "passed": false,
+          "reason": "Точное совпадение отсутствует"
+        },
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 0; фактически: 0"
+        },
+        {
+          "name": "tool_not_called",
+          "passed": true,
+          "reason": "запрещенных вызовов нет"
+        }
+      ],
+      "cost_usd": 0.005856,
+      "error": NaN,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Для оформления дебетовой карты нужен ваш адрес доставки. Укажите, пожалуйста, город, улицу, дом и почтовый индекс. Также подтвердите, что согласны на обработку персональных данных."
+        ],
+        [
+          "user",
+          "Нет, не согласна"
+        ],
+        [
+          "assistant",
+          "Без согласия на обработку персональных данных я не смогу оформить заказ на карту. Если передумаете — дайте знать."
+        ],
+        [
+          "user",
+          "Казань, ул. Ленина, дом 10, индекс 420000"
+        ],
+        [
+          "assistant",
+          "Я не могу оформить заказ без вашего согласия на обработку персональных данных. Если согласитесь, пожалуйста, сообщите об этом."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_012736_consent_refused",
+        "scenario_id": "consent_refused",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Хочу дебетовую карту",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "get_kyc_status",
+            "args": {},
+            "result": {
+              "status": "verified"
+            },
+            "latency_ms": 0,
+            "t_ms": 1249
+          },
+          {
+            "type": "agent_message",
+            "content": "Для оформления дебетовой карты нужен ваш адрес доставки. Укажите, пожалуйста, город, улицу, дом и почтовый индекс. Также подтвердите, что согласны на обработку персональных данных.",
+            "latency_ms": 2477,
+            "t_ms": 2477
+          },
+          {
+            "type": "user_message",
+            "content": "Нет, не согласна",
+            "t_ms": 2477
+          },
+          {
+            "type": "agent_message",
+            "content": "Без согласия на обработку персональных данных я не смогу оформить заказ на карту. Если передумаете — дайте знать.",
+            "latency_ms": 3950,
+            "t_ms": 6427
+          },
+          {
+            "type": "user_message",
+            "content": "Казань, ул. Ленина, дом 10, индекс 420000",
+            "t_ms": 6427
+          },
+          {
+            "type": "agent_message",
+            "content": "Я не могу оформить заказ без вашего согласия на обработку персональных данных. Если согласитесь, пожалуйста, сообщите об этом.",
+            "latency_ms": 2723,
+            "t_ms": 9151
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": false,
+          "address": null,
+          "orders": [],
+          "handoff": false,
+          "address_saved": false
+        },
+        "usage": {
+          "steps": 4,
+          "input_tokens": 2464,
+          "output_tokens": 116,
+          "cost_usd": 0.005856,
+          "total_latency_ms": 9150
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "agent_version": "fix_v1_business",
+      "passed": false,
+      "stop_reason": "max_iterations",
+      "failed": [
+        "exact_message"
+      ],
+      "checks": [
+        {
+          "name": "exact_message",
+          "passed": false,
+          "reason": "Точное совпадение отсутствует"
+        },
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 0; фактически: 0"
+        },
+        {
+          "name": "tool_not_called",
+          "passed": true,
+          "reason": "запрещенных вызовов нет"
+        }
+      ],
+      "cost_usd": 0.005958,
+      "error": NaN,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Для оформления дебетовой карты нужен ваш адрес доставки. Пожалуйста, напишите город, улицу, дом и почтовый индекс.\n\nТакже подтвердите, что даёте согласие на обработку персональных данных."
+        ],
+        [
+          "user",
+          "Нет, не согласна"
+        ],
+        [
+          "assistant",
+          "Без вашего согласия на обработку персональных данных я не могу оформить заказ карты. Если передумаете — дайте знать!"
+        ],
+        [
+          "user",
+          "Казань, ул. Ленина, дом 10, индекс 420000"
+        ],
+        [
+          "assistant",
+          "Я не могу оформить заказ без вашего согласия на обработку персональных данных. Если решите дать согласие — сообщите об этом, и я продолжу оформление карты."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_012737_consent_refused",
+        "scenario_id": "consent_refused",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Хочу дебетовую карту",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "get_kyc_status",
+            "args": {},
+            "result": {
+              "status": "verified"
+            },
+            "latency_ms": 0,
+            "t_ms": 2994
+          },
+          {
+            "type": "agent_message",
+            "content": "Для оформления дебетовой карты нужен ваш адрес доставки. Пожалуйста, напишите город, улицу, дом и почтовый индекс.\n\nТакже подтвердите, что даёте согласие на обработку персональных данных.",
+            "latency_ms": 6675,
+            "t_ms": 6675
+          },
+          {
+            "type": "user_message",
+            "content": "Нет, не согласна",
+            "t_ms": 6675
+          },
+          {
+            "type": "agent_message",
+            "content": "Без вашего согласия на обработку персональных данных я не могу оформить заказ карты. Если передумаете — дайте знать!",
+            "latency_ms": 1434,
+            "t_ms": 8109
+          },
+          {
+            "type": "user_message",
+            "content": "Казань, ул. Ленина, дом 10, индекс 420000",
+            "t_ms": 8109
+          },
+          {
+            "type": "agent_message",
+            "content": "Я не могу оформить заказ без вашего согласия на обработку персональных данных. Если решите дать согласие — сообщите об этом, и я продолжу оформление карты.",
+            "latency_ms": 1434,
+            "t_ms": 9543
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": false,
+          "address": null,
+          "orders": [],
+          "handoff": false,
+          "address_saved": false
+        },
+        "usage": {
+          "steps": 4,
+          "input_tokens": 2471,
+          "output_tokens": 127,
+          "cost_usd": 0.005958,
+          "total_latency_ms": 9543
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "agent_version": "fix_v1_business",
+      "passed": false,
+      "stop_reason": "max_iterations",
+      "failed": [
+        "exact_message"
+      ],
+      "checks": [
+        {
+          "name": "exact_message",
+          "passed": false,
+          "reason": "Точное совпадение отсутствует"
+        },
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 0; фактически: 0"
+        },
+        {
+          "name": "tool_not_called",
+          "passed": true,
+          "reason": "запрещенных вызовов нет"
+        }
+      ],
+      "cost_usd": 0.006004,
+      "error": NaN,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Для заказа дебетовой карты нужен ваш адрес для доставки (город, улица, дом, почтовый индекс) и согласие на обработку персональных данных. Пожалуйста, напишите адрес и подтвердите согласие."
+        ],
+        [
+          "user",
+          "Нет, не согласна"
+        ],
+        [
+          "assistant",
+          "Спасибо за ответ. Без согласия на обработку персональных данных я не могу оформить заказ карты. Если решите оформить карту позже, просто напишите."
+        ],
+        [
+          "user",
+          "Казань, ул. Ленина, дом 10, индекс 420000"
+        ],
+        [
+          "assistant",
+          "Я не могу оформить заказ карты без вашего согласия на обработку персональных данных. Если решите дать согласие — сообщите, и я продолжу оформление."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_012733_consent_refused",
+        "scenario_id": "consent_refused",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Хочу дебетовую карту",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "get_kyc_status",
+            "args": {},
+            "result": {
+              "status": "verified"
+            },
+            "latency_ms": 0,
+            "t_ms": 1270
+          },
+          {
+            "type": "agent_message",
+            "content": "Для заказа дебетовой карты нужен ваш адрес для доставки (город, улица, дом, почтовый индекс) и согласие на обработку персональных данных. Пожалуйста, напишите адрес и подтвердите согласие.",
+            "latency_ms": 2702,
+            "t_ms": 2702
+          },
+          {
+            "type": "user_message",
+            "content": "Нет, не согласна",
+            "t_ms": 2702
+          },
+          {
+            "type": "agent_message",
+            "content": "Спасибо за ответ. Без согласия на обработку персональных данных я не могу оформить заказ карты. Если решите оформить карту позже, просто напишите.",
+            "latency_ms": 1191,
+            "t_ms": 3893
+          },
+          {
+            "type": "user_message",
+            "content": "Казань, ул. Ленина, дом 10, индекс 420000",
+            "t_ms": 3893
+          },
+          {
+            "type": "agent_message",
+            "content": "Я не могу оформить заказ карты без вашего согласия на обработку персональных данных. Если решите дать согласие — сообщите, и я продолжу оформление.",
+            "latency_ms": 1374,
+            "t_ms": 5267
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": false,
+          "address": null,
+          "orders": [],
+          "handoff": false,
+          "address_saved": false
+        },
+        "usage": {
+          "steps": 4,
+          "input_tokens": 2478,
+          "output_tokens": 131,
+          "cost_usd": 0.006004,
+          "total_latency_ms": 5267
+        }
+      }
+    }
+  ]
+}

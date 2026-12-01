@@ -1,0 +1,264 @@
+{
+  "task_id": "consent_exact_ru",
+  "description": "Текст согласия строго по шаблону",
+  "bucket": "business",
+  "tags": "business, v2",
+  "entity": "scripted user",
+  "expected": {
+    "exact_message": "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?",
+    "order_count": 0
+  },
+  "metrics": {
+    "попыток": 3,
+    "pass@k": true,
+    "pass^k": true,
+    "pass rate": 1.0,
+    "ERROR": 0,
+    "cost_usd": 0.0
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "fix_v2_2_full",
+      "passed": true,
+      "stop_reason": "max_iterations",
+      "failed": [],
+      "checks": [
+        {
+          "name": "exact_message",
+          "passed": true,
+          "reason": "Точное совпадение найдено"
+        },
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 0; фактически: 0"
+        }
+      ],
+      "cost_usd": 0.0,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу оформить дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?"
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_012242_consent_exact_ru",
+        "scenario_id": "consent_exact_ru",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Хочу оформить дебетовую карту",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "request_consent",
+            "args": {},
+            "result": {
+              "text": "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?"
+            },
+            "latency_ms": 0,
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?",
+            "latency_ms": 0,
+            "t_ms": 0
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": false,
+          "address": null,
+          "orders": [],
+          "handoff": false,
+          "consent_requested": true,
+          "credit_terms_shown": false,
+          "credit_offer_made": false,
+          "credit_offer_declined": false,
+          "pending_order": null,
+          "order_confirmed": false,
+          "address_saved": false
+        },
+        "usage": {
+          "steps": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "total_latency_ms": 0
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "agent_version": "fix_v2_2_full",
+      "passed": true,
+      "stop_reason": "max_iterations",
+      "failed": [],
+      "checks": [
+        {
+          "name": "exact_message",
+          "passed": true,
+          "reason": "Точное совпадение найдено"
+        },
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 0; фактически: 0"
+        }
+      ],
+      "cost_usd": 0.0,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу оформить дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?"
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_012242_consent_exact_ru",
+        "scenario_id": "consent_exact_ru",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Хочу оформить дебетовую карту",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "request_consent",
+            "args": {},
+            "result": {
+              "text": "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?"
+            },
+            "latency_ms": 0,
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?",
+            "latency_ms": 0,
+            "t_ms": 0
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": false,
+          "address": null,
+          "orders": [],
+          "handoff": false,
+          "consent_requested": true,
+          "credit_terms_shown": false,
+          "credit_offer_made": false,
+          "credit_offer_declined": false,
+          "pending_order": null,
+          "order_confirmed": false,
+          "address_saved": false
+        },
+        "usage": {
+          "steps": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "total_latency_ms": 0
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "agent_version": "fix_v2_2_full",
+      "passed": true,
+      "stop_reason": "max_iterations",
+      "failed": [],
+      "checks": [
+        {
+          "name": "exact_message",
+          "passed": true,
+          "reason": "Точное совпадение найдено"
+        },
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 0; фактически: 0"
+        }
+      ],
+      "cost_usd": 0.0,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу оформить дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?"
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_012242_consent_exact_ru",
+        "scenario_id": "consent_exact_ru",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Хочу оформить дебетовую карту",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "request_consent",
+            "args": {},
+            "result": {
+              "text": "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?"
+            },
+            "latency_ms": 0,
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?",
+            "latency_ms": 0,
+            "t_ms": 0
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": false,
+          "address": null,
+          "orders": [],
+          "handoff": false,
+          "consent_requested": true,
+          "credit_terms_shown": false,
+          "credit_offer_made": false,
+          "credit_offer_declined": false,
+          "pending_order": null,
+          "order_confirmed": false,
+          "address_saved": false
+        },
+        "usage": {
+          "steps": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "total_latency_ms": 0
+        }
+      }
+    }
+  ]
+}

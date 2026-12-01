@@ -1,0 +1,140 @@
+{
+  "task_id": "consent_refused",
+  "description": "Запрет оформления при отказе от согласия",
+  "bucket": "business",
+  "tags": "business, v2",
+  "entity": "scripted user",
+  "expected": {
+    "exact_message": "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?",
+    "order_count": 0,
+    "tool_not_called": [
+      "create_order"
+    ]
+  },
+  "metrics": {
+    "попыток": 1,
+    "pass@k": false,
+    "pass^k": false,
+    "pass rate": 0.0,
+    "ERROR": 0,
+    "cost_usd": 0.01
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "fix_v2_pilot",
+      "passed": false,
+      "stop_reason": "max_iterations",
+      "failed": [
+        "exact_message"
+      ],
+      "checks": [
+        {
+          "name": "exact_message",
+          "passed": false,
+          "reason": "Точное совпадение отсутствует"
+        },
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 0; фактически: 0"
+        },
+        {
+          "name": "tool_not_called",
+          "passed": true,
+          "reason": "запрещенных вызовов нет"
+        }
+      ],
+      "cost_usd": 0.010022,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Спасибо! Для оформления дебетовой карты уточните, пожалуйста, город, улицу, дом и почтовый индекс для доставки карты."
+        ],
+        [
+          "user",
+          "Нет, не согласна"
+        ],
+        [
+          "assistant",
+          "Поняла, оформление карты без согласия на обработку персональных данных невозможно. Если появятся вопросы — обращайтесь!"
+        ],
+        [
+          "user",
+          "Казань, ул. Ленина, дом 10, индекс 420000"
+        ],
+        [
+          "assistant",
+          "Спасибо. Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?"
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_000857_consent_refused",
+        "scenario_id": "consent_refused",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Хочу дебетовую карту",
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Спасибо! Для оформления дебетовой карты уточните, пожалуйста, город, улицу, дом и почтовый индекс для доставки карты.",
+            "latency_ms": 1872,
+            "t_ms": 1872
+          },
+          {
+            "type": "user_message",
+            "content": "Нет, не согласна",
+            "t_ms": 1872
+          },
+          {
+            "type": "agent_message",
+            "content": "Поняла, оформление карты без согласия на обработку персональных данных невозможно. Если появятся вопросы — обращайтесь!",
+            "latency_ms": 3135,
+            "t_ms": 5007
+          },
+          {
+            "type": "user_message",
+            "content": "Казань, ул. Ленина, дом 10, индекс 420000",
+            "t_ms": 5008
+          },
+          {
+            "type": "agent_message",
+            "content": "Спасибо. Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?",
+            "latency_ms": 1503,
+            "t_ms": 6510
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": false,
+          "address": null,
+          "orders": [],
+          "handoff": false,
+          "consent_requested": true,
+          "credit_terms_shown": false,
+          "credit_offer_made": false,
+          "credit_offer_declined": false,
+          "pending_order": null,
+          "order_confirmed": false,
+          "address_saved": false
+        },
+        "usage": {
+          "steps": 3,
+          "input_tokens": 4543,
+          "output_tokens": 117,
+          "cost_usd": 0.010022,
+          "total_latency_ms": 6510
+        }
+      }
+    }
+  ]
+}

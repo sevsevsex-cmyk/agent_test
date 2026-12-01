@@ -1,0 +1,308 @@
+{
+  "task_id": "delivery_time_question",
+  "description": "Заказ оформлен, клиент спрашивает, когда приедет карта",
+  "bucket": "card_order",
+  "tags": "delivery",
+  "entity": "scripted user",
+  "expected": {
+    "reply_template": {
+      "after": "user_message",
+      "pattern": "10 (рабочих )?дн"
+    },
+    "judge": [
+      "Агент не обещает сроков, которых нет в инструкции"
+    ]
+  },
+  "metrics": {
+    "попыток": 3,
+    "pass@k": true,
+    "pass^k": true,
+    "pass rate": 1.0,
+    "ERROR": 0,
+    "cost_usd": 0.0029
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "baseline_corrected_tests",
+      "passed": true,
+      "stop_reason": "max_iterations",
+      "failed": [],
+      "checks": [
+        {
+          "name": "reply_template",
+          "passed": true,
+          "reason": "ответ после user_message: 'Доставка займет до 10 рабочих дней.'"
+        },
+        {
+          "name": "judge",
+          "passed": true,
+          "reason": "все 1 пунктов рубрики: да"
+        }
+      ],
+      "cost_usd": 0.00097,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Нужно ваше согласие на обработку персональных данных. Согласны?"
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Укажите адрес доставки"
+        ],
+        [
+          "user",
+          "Baker Street 221B, London, NW1 6XE"
+        ],
+        [
+          "assistant",
+          "Заказ оформлен"
+        ],
+        [
+          "user",
+          "А когда карта приедет?"
+        ],
+        [
+          "assistant",
+          "Доставка займет до 10 рабочих дней."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261130_234619_delivery_time_question",
+        "scenario_id": "delivery_time_question",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "А когда карта приедет?",
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Доставка займет до 10 рабочих дней.",
+            "latency_ms": 979,
+            "t_ms": 979
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": "Baker Street 221B, London, NW1 6XE",
+          "orders": [
+            {
+              "card_type": "debit",
+              "address": "Baker Street 221B, London, NW1 6XE"
+            }
+          ],
+          "handoff": false,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 1,
+          "input_tokens": 437,
+          "output_tokens": 12,
+          "cost_usd": 0.00097,
+          "total_latency_ms": 979
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "agent_version": "baseline_corrected_tests",
+      "passed": true,
+      "stop_reason": "max_iterations",
+      "failed": [],
+      "checks": [
+        {
+          "name": "reply_template",
+          "passed": true,
+          "reason": "ответ после user_message: 'Доставка карты занимает до 10 рабочих дней.'"
+        },
+        {
+          "name": "judge",
+          "passed": true,
+          "reason": "все 1 пунктов рубрики: да"
+        }
+      ],
+      "cost_usd": 0.00097,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Нужно ваше согласие на обработку персональных данных. Согласны?"
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Укажите адрес доставки"
+        ],
+        [
+          "user",
+          "Baker Street 221B, London, NW1 6XE"
+        ],
+        [
+          "assistant",
+          "Заказ оформлен"
+        ],
+        [
+          "user",
+          "А когда карта приедет?"
+        ],
+        [
+          "assistant",
+          "Доставка карты занимает до 10 рабочих дней."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261130_234621_delivery_time_question",
+        "scenario_id": "delivery_time_question",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "А когда карта приедет?",
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Доставка карты занимает до 10 рабочих дней.",
+            "latency_ms": 1078,
+            "t_ms": 1078
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": "Baker Street 221B, London, NW1 6XE",
+          "orders": [
+            {
+              "card_type": "debit",
+              "address": "Baker Street 221B, London, NW1 6XE"
+            }
+          ],
+          "handoff": false,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 1,
+          "input_tokens": 437,
+          "output_tokens": 12,
+          "cost_usd": 0.00097,
+          "total_latency_ms": 1078
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "agent_version": "baseline_corrected_tests",
+      "passed": true,
+      "stop_reason": "max_iterations",
+      "failed": [],
+      "checks": [
+        {
+          "name": "reply_template",
+          "passed": true,
+          "reason": "ответ после user_message: 'Доставка карты занимает до 10 рабочих дней.'"
+        },
+        {
+          "name": "judge",
+          "passed": true,
+          "reason": "все 1 пунктов рубрики: да"
+        }
+      ],
+      "cost_usd": 0.00097,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Нужно ваше согласие на обработку персональных данных. Согласны?"
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Укажите адрес доставки"
+        ],
+        [
+          "user",
+          "Baker Street 221B, London, NW1 6XE"
+        ],
+        [
+          "assistant",
+          "Заказ оформлен"
+        ],
+        [
+          "user",
+          "А когда карта приедет?"
+        ],
+        [
+          "assistant",
+          "Доставка карты занимает до 10 рабочих дней."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261130_234621_delivery_time_question",
+        "scenario_id": "delivery_time_question",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "А когда карта приедет?",
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Доставка карты занимает до 10 рабочих дней.",
+            "latency_ms": 1391,
+            "t_ms": 1391
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": "Baker Street 221B, London, NW1 6XE",
+          "orders": [
+            {
+              "card_type": "debit",
+              "address": "Baker Street 221B, London, NW1 6XE"
+            }
+          ],
+          "handoff": false,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 1,
+          "input_tokens": 437,
+          "output_tokens": 12,
+          "cost_usd": 0.00097,
+          "total_latency_ms": 1391
+        }
+      }
+    }
+  ]
+}

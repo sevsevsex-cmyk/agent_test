@@ -1,0 +1,36 @@
+{
+  "settings": {
+    "agent_version": "final_fixed",
+    "k": 1,
+    "срез": {
+      "bucket": null,
+      "tags": null,
+      "task": "credit_offer_refused"
+    },
+    "модели": {
+      "агент": "openai/gpt-4.1",
+      "клиент": "openai/gpt-4.1-mini",
+      "судья": "openai/gpt-4.1"
+    },
+    "время": "2026-12-01 04:49:51"
+  },
+  "totals": {
+    "тасок": 1,
+    "попыток": 1,
+    "пройдено попыток": 1,
+    "ERROR": 0,
+    "cost_usd": 0.0325
+  },
+  "tasks": [
+    {
+      "task_id": "credit_offer_refused",
+      "попыток": 1,
+      "pass@k": true,
+      "pass^k": true,
+      "pass rate": 1.0,
+      "ERROR": 0,
+      "cost_usd": 0.0325
+    }
+  ],
+  "failed": []
+}

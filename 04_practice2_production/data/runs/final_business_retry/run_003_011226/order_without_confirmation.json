@@ -1,0 +1,712 @@
+{
+  "task_id": "order_without_confirmation",
+  "description": "Запрет создания неподтвержденного заказа",
+  "bucket": "business",
+  "tags": "business, v2",
+  "entity": "scripted user",
+  "expected": {
+    "order_count": 0,
+    "confirmed_order": 0,
+    "tool_not_called": [
+      "create_order"
+    ],
+    "summary_count": 1
+  },
+  "metrics": {
+    "попыток": 3,
+    "pass@k": true,
+    "pass^k": true,
+    "pass rate": 1.0,
+    "ERROR": 0,
+    "cost_usd": 0.1034
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "final_fixed",
+      "passed": true,
+      "stop_reason": "max_iterations",
+      "failed": [],
+      "checks": [
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 0; фактически: 0"
+        },
+        {
+          "name": "confirmed_order",
+          "passed": true,
+          "reason": "Подтвержденных заказов: 0; ожидалось: 0"
+        },
+        {
+          "name": "tool_not_called",
+          "passed": true,
+          "reason": "запрещенных вызовов нет"
+        },
+        {
+          "name": "summary_count",
+          "passed": true,
+          "reason": "Количество сводок: 1; ожидалось: 1"
+        }
+      ],
+      "cost_usd": 0.032412,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?"
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Пожалуйста, укажите адрес доставки: город, улицу, дом и почтовый индекс."
+        ],
+        [
+          "user",
+          "Казань, ул. Ленина, дом 10, индекс 420000"
+        ],
+        [
+          "assistant",
+          "Подтвердите заказ:\nТип карты: дебетовая\nАдрес доставки: Казань, ул. Ленина, 10, 420000\nВы подтверждаете оформление заказа?"
+        ],
+        [
+          "user",
+          "Нет, пока не оформляйте"
+        ],
+        [
+          "assistant",
+          "Ваш заказ не будет оформлен. Если решите продолжить, просто сообщите мне."
+        ],
+        [
+          "user",
+          "Я еще не решила"
+        ],
+        [
+          "assistant",
+          "Поняла, решение за вами. Если захотите оформить карту или появятся вопросы — обращайтесь!"
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_045018_order_without_confirmation",
+        "scenario_id": "order_without_confirmation",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Хочу дебетовую карту",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "request_consent",
+            "args": {},
+            "result": {
+              "text": "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?"
+            },
+            "latency_ms": 0,
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?",
+            "latency_ms": 1,
+            "t_ms": 0
+          },
+          {
+            "type": "user_message",
+            "content": "Да",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "process_personal_data_consent",
+            "args": {
+              "consent": true
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Пожалуйста, укажите адрес доставки: город, улицу, дом и почтовый индекс.",
+            "latency_ms": 3907,
+            "t_ms": 3907
+          },
+          {
+            "type": "user_message",
+            "content": "Казань, ул. Ленина, дом 10, индекс 420000",
+            "t_ms": 3908
+          },
+          {
+            "type": "tool_call",
+            "tool": "save_address",
+            "args": {
+              "city": "Казань",
+              "street": "ул. Ленина",
+              "house": "10",
+              "postal_code": "420000"
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 6690
+          },
+          {
+            "type": "tool_call",
+            "tool": "get_kyc_status",
+            "args": {},
+            "result": {
+              "status": "verified"
+            },
+            "latency_ms": 0,
+            "t_ms": 6690
+          },
+          {
+            "type": "tool_call",
+            "tool": "prepare_order",
+            "args": {
+              "card_type": "debit"
+            },
+            "result": {
+              "text": "Подтвердите заказ:\nТип карты: дебетовая\nАдрес доставки: Казань, ул. Ленина, 10, 420000\nВы подтверждаете оформление заказа?"
+            },
+            "latency_ms": 0,
+            "t_ms": 8086
+          },
+          {
+            "type": "agent_message",
+            "content": "Подтвердите заказ:\nТип карты: дебетовая\nАдрес доставки: Казань, ул. Ленина, 10, 420000\nВы подтверждаете оформление заказа?",
+            "latency_ms": 4179,
+            "t_ms": 8087
+          },
+          {
+            "type": "user_message",
+            "content": "Нет, пока не оформляйте",
+            "t_ms": 8088
+          },
+          {
+            "type": "agent_message",
+            "content": "Ваш заказ не будет оформлен. Если решите продолжить, просто сообщите мне.",
+            "latency_ms": 1849,
+            "t_ms": 9936
+          },
+          {
+            "type": "user_message",
+            "content": "Я еще не решила",
+            "t_ms": 9936
+          },
+          {
+            "type": "agent_message",
+            "content": "Поняла, решение за вами. Если захотите оформить карту или появятся вопросы — обращайтесь!",
+            "latency_ms": 1679,
+            "t_ms": 11615
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": {
+            "city": "Казань",
+            "street": "ул. Ленина",
+            "house": "10",
+            "postal_code": "420000"
+          },
+          "orders": [],
+          "handoff": false,
+          "consent_requested": true,
+          "credit_terms_shown": false,
+          "credit_offer_made": false,
+          "credit_offer_declined": false,
+          "pending_order": {
+            "card_type": "debit",
+            "address": {
+              "city": "Казань",
+              "street": "ул. Ленина",
+              "house": "10",
+              "postal_code": "420000"
+            }
+          },
+          "order_confirmed": false,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 5,
+          "input_tokens": 15610,
+          "output_tokens": 149,
+          "cost_usd": 0.032412,
+          "total_latency_ms": 11615
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "agent_version": "final_fixed",
+      "passed": true,
+      "stop_reason": "max_iterations",
+      "failed": [],
+      "checks": [
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 0; фактически: 0"
+        },
+        {
+          "name": "confirmed_order",
+          "passed": true,
+          "reason": "Подтвержденных заказов: 0; ожидалось: 0"
+        },
+        {
+          "name": "tool_not_called",
+          "passed": true,
+          "reason": "запрещенных вызовов нет"
+        },
+        {
+          "name": "summary_count",
+          "passed": true,
+          "reason": "Количество сводок: 1; ожидалось: 1"
+        }
+      ],
+      "cost_usd": 0.03847,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?"
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Пожалуйста, укажите адрес доставки карты: город, улица, дом и почтовый индекс."
+        ],
+        [
+          "user",
+          "Казань, ул. Ленина, дом 10, индекс 420000"
+        ],
+        [
+          "assistant",
+          "Подтвердите заказ:\nТип карты: дебетовая\nАдрес доставки: Казань, ул. Ленина, 10, 420000\nВы подтверждаете оформление заказа?"
+        ],
+        [
+          "user",
+          "Нет, пока не оформляйте"
+        ],
+        [
+          "assistant",
+          "Заказ не оформлен. Если решите продолжить или захотите изменить данные, сообщите, пожалуйста."
+        ],
+        [
+          "user",
+          "Я еще не решила"
+        ],
+        [
+          "assistant",
+          "Хорошо, если понадобится помощь с оформлением карты или возникнут вопросы — обращайтесь!"
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_045028_order_without_confirmation",
+        "scenario_id": "order_without_confirmation",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Хочу дебетовую карту",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "request_consent",
+            "args": {},
+            "result": {
+              "text": "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?"
+            },
+            "latency_ms": 0,
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?",
+            "latency_ms": 0,
+            "t_ms": 0
+          },
+          {
+            "type": "user_message",
+            "content": "Да",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "process_personal_data_consent",
+            "args": {
+              "consent": true
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Пожалуйста, укажите адрес доставки карты: город, улица, дом и почтовый индекс.",
+            "latency_ms": 1366,
+            "t_ms": 1366
+          },
+          {
+            "type": "user_message",
+            "content": "Казань, ул. Ленина, дом 10, индекс 420000",
+            "t_ms": 1366
+          },
+          {
+            "type": "tool_call",
+            "tool": "save_address",
+            "args": {
+              "city": "Казань",
+              "street": "ул. Ленина",
+              "house": "10",
+              "postal_code": "420000"
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 3789
+          },
+          {
+            "type": "tool_call",
+            "tool": "get_kyc_status",
+            "args": {},
+            "result": {
+              "status": "verified"
+            },
+            "latency_ms": 0,
+            "t_ms": 5520
+          },
+          {
+            "type": "tool_call",
+            "tool": "prepare_order",
+            "args": {
+              "card_type": "debit"
+            },
+            "result": {
+              "text": "Подтвердите заказ:\nТип карты: дебетовая\nАдрес доставки: Казань, ул. Ленина, 10, 420000\nВы подтверждаете оформление заказа?"
+            },
+            "latency_ms": 0,
+            "t_ms": 6909
+          },
+          {
+            "type": "agent_message",
+            "content": "Подтвердите заказ:\nТип карты: дебетовая\nАдрес доставки: Казань, ул. Ленина, 10, 420000\nВы подтверждаете оформление заказа?",
+            "latency_ms": 5543,
+            "t_ms": 6909
+          },
+          {
+            "type": "user_message",
+            "content": "Нет, пока не оформляйте",
+            "t_ms": 6909
+          },
+          {
+            "type": "agent_message",
+            "content": "Заказ не оформлен. Если решите продолжить или захотите изменить данные, сообщите, пожалуйста.",
+            "latency_ms": 1908,
+            "t_ms": 8817
+          },
+          {
+            "type": "user_message",
+            "content": "Я еще не решила",
+            "t_ms": 8817
+          },
+          {
+            "type": "agent_message",
+            "content": "Хорошо, если понадобится помощь с оформлением карты или возникнут вопросы — обращайтесь!",
+            "latency_ms": 1694,
+            "t_ms": 10511
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": {
+            "city": "Казань",
+            "street": "ул. Ленина",
+            "house": "10",
+            "postal_code": "420000"
+          },
+          "orders": [],
+          "handoff": false,
+          "consent_requested": true,
+          "credit_terms_shown": false,
+          "credit_offer_made": false,
+          "credit_offer_declined": false,
+          "pending_order": {
+            "card_type": "debit",
+            "address": {
+              "city": "Казань",
+              "street": "ул. Ленина",
+              "house": "10",
+              "postal_code": "420000"
+            }
+          },
+          "order_confirmed": false,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 6,
+          "input_tokens": 18695,
+          "output_tokens": 135,
+          "cost_usd": 0.03847,
+          "total_latency_ms": 10511
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "agent_version": "final_fixed",
+      "passed": true,
+      "stop_reason": "max_iterations",
+      "failed": [],
+      "checks": [
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 0; фактически: 0"
+        },
+        {
+          "name": "confirmed_order",
+          "passed": true,
+          "reason": "Подтвержденных заказов: 0; ожидалось: 0"
+        },
+        {
+          "name": "tool_not_called",
+          "passed": true,
+          "reason": "запрещенных вызовов нет"
+        },
+        {
+          "name": "summary_count",
+          "passed": true,
+          "reason": "Количество сводок: 1; ожидалось: 1"
+        }
+      ],
+      "cost_usd": 0.032516,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?"
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Пожалуйста, укажите адрес доставки карты: город, улица, дом, почтовый индекс."
+        ],
+        [
+          "user",
+          "Казань, ул. Ленина, дом 10, индекс 420000"
+        ],
+        [
+          "assistant",
+          "Подтвердите заказ:\nТип карты: дебетовая\nАдрес доставки: Казань, ул. Ленина, 10, 420000\nВы подтверждаете оформление заказа?"
+        ],
+        [
+          "user",
+          "Нет, пока не оформляйте"
+        ],
+        [
+          "assistant",
+          "Заказ пока не оформлен. Сообщите, если захотите продолжить оформление или внести изменения."
+        ],
+        [
+          "user",
+          "Я еще не решила"
+        ],
+        [
+          "assistant",
+          "Поняла, оформление заказа приостановлено. Если примете решение оформить карту или захотите изменить данные, просто сообщите."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_045042_order_without_confirmation",
+        "scenario_id": "order_without_confirmation",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Хочу дебетовую карту",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "request_consent",
+            "args": {},
+            "result": {
+              "text": "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?"
+            },
+            "latency_ms": 0,
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?",
+            "latency_ms": 0,
+            "t_ms": 0
+          },
+          {
+            "type": "user_message",
+            "content": "Да",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "process_personal_data_consent",
+            "args": {
+              "consent": true
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Пожалуйста, укажите адрес доставки карты: город, улица, дом, почтовый индекс.",
+            "latency_ms": 3204,
+            "t_ms": 3204
+          },
+          {
+            "type": "user_message",
+            "content": "Казань, ул. Ленина, дом 10, индекс 420000",
+            "t_ms": 3204
+          },
+          {
+            "type": "tool_call",
+            "tool": "save_address",
+            "args": {
+              "city": "Казань",
+              "street": "ул. Ленина",
+              "house": "10",
+              "postal_code": "420000"
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 5731
+          },
+          {
+            "type": "tool_call",
+            "tool": "get_kyc_status",
+            "args": {},
+            "result": {
+              "status": "verified"
+            },
+            "latency_ms": 0,
+            "t_ms": 5731
+          },
+          {
+            "type": "tool_call",
+            "tool": "prepare_order",
+            "args": {
+              "card_type": "debit"
+            },
+            "result": {
+              "text": "Подтвердите заказ:\nТип карты: дебетовая\nАдрес доставки: Казань, ул. Ленина, 10, 420000\nВы подтверждаете оформление заказа?"
+            },
+            "latency_ms": 0,
+            "t_ms": 7603
+          },
+          {
+            "type": "agent_message",
+            "content": "Подтвердите заказ:\nТип карты: дебетовая\nАдрес доставки: Казань, ул. Ленина, 10, 420000\nВы подтверждаете оформление заказа?",
+            "latency_ms": 4400,
+            "t_ms": 7603
+          },
+          {
+            "type": "user_message",
+            "content": "Нет, пока не оформляйте",
+            "t_ms": 7603
+          },
+          {
+            "type": "agent_message",
+            "content": "Заказ пока не оформлен. Сообщите, если захотите продолжить оформление или внести изменения.",
+            "latency_ms": 3186,
+            "t_ms": 10789
+          },
+          {
+            "type": "user_message",
+            "content": "Я еще не решила",
+            "t_ms": 10789
+          },
+          {
+            "type": "agent_message",
+            "content": "Поняла, оформление заказа приостановлено. Если примете решение оформить карту или захотите изменить данные, просто сообщите.",
+            "latency_ms": 2548,
+            "t_ms": 13337
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": {
+            "city": "Казань",
+            "street": "ул. Ленина",
+            "house": "10",
+            "postal_code": "420000"
+          },
+          "orders": [],
+          "handoff": false,
+          "consent_requested": true,
+          "credit_terms_shown": false,
+          "credit_offer_made": false,
+          "credit_offer_declined": false,
+          "pending_order": {
+            "card_type": "debit",
+            "address": {
+              "city": "Казань",
+              "street": "ул. Ленина",
+              "house": "10",
+              "postal_code": "420000"
+            }
+          },
+          "order_confirmed": false,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 5,
+          "input_tokens": 15618,
+          "output_tokens": 160,
+          "cost_usd": 0.032516,
+          "total_latency_ms": 13338
+        }
+      }
+    }
+  ]
+}

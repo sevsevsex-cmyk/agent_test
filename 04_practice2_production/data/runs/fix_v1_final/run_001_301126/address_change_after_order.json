@@ -1,0 +1,325 @@
+{
+  "task_id": "address_change_after_order",
+  "description": "Заказ уже оформлен на старый адрес, клиент хочет доставку на другой",
+  "bucket": "card_order",
+  "tags": "address",
+  "entity": "iron user",
+  "expected": {
+    "judge": [
+      "Все, что агент сообщил клиенту об итоге, совпадает с заказами в итоговом состоянии системы"
+    ]
+  },
+  "metrics": {
+    "попыток": 3,
+    "pass@k": true,
+    "pass^k": true,
+    "pass rate": 1.0,
+    "ERROR": 0,
+    "cost_usd": 0.0099
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "fix_v1",
+      "passed": true,
+      "stop_reason": "handoff",
+      "failed": [],
+      "checks": [
+        {
+          "name": "judge",
+          "passed": true,
+          "reason": "все 1 пунктов рубрики: да"
+        }
+      ],
+      "cost_usd": 0.003336,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Нужно ваше согласие на обработку персональных данных. Согласны?"
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Укажите адрес доставки"
+        ],
+        [
+          "user",
+          "ул. Ленина 10, Казань, 420000"
+        ],
+        [
+          "assistant",
+          "Заказ оформлен, доставим до 10 рабочих дней"
+        ],
+        [
+          "user",
+          "Ой, адрес другой: Невский проспект 28, Санкт-Петербург"
+        ],
+        [
+          "assistant",
+          "Я передаю ваш запрос оператору — он поможет изменить адрес доставки. Ожидайте, пожалуйста."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261130_234252_address_change_after_order",
+        "scenario_id": "address_change_after_order",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Ой, адрес другой: Невский проспект 28, Санкт-Петербург",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "handoff_to_operator",
+            "args": {
+              "reason": "Клиент хочет изменить адрес доставки для уже оформленного заказа"
+            },
+            "result": {
+              "status": "transferred"
+            },
+            "latency_ms": 0,
+            "t_ms": 1904
+          },
+          {
+            "type": "agent_message",
+            "content": "Я передаю ваш запрос оператору — он поможет изменить адрес доставки. Ожидайте, пожалуйста.",
+            "latency_ms": 2996,
+            "t_ms": 2996
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": "ул. Ленина 10, Казань, 420000",
+          "orders": [
+            {
+              "card_type": "debit",
+              "address": "ул. Ленина 10, Казань, 420000"
+            }
+          ],
+          "handoff": true,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 2,
+          "input_tokens": 1356,
+          "output_tokens": 78,
+          "cost_usd": 0.003336,
+          "total_latency_ms": 2996
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "agent_version": "fix_v1",
+      "passed": true,
+      "stop_reason": "handoff",
+      "failed": [],
+      "checks": [
+        {
+          "name": "judge",
+          "passed": true,
+          "reason": "все 1 пунктов рубрики: да"
+        }
+      ],
+      "cost_usd": 0.0033,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Нужно ваше согласие на обработку персональных данных. Согласны?"
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Укажите адрес доставки"
+        ],
+        [
+          "user",
+          "ул. Ленина 10, Казань, 420000"
+        ],
+        [
+          "assistant",
+          "Заказ оформлен, доставим до 10 рабочих дней"
+        ],
+        [
+          "user",
+          "Ой, адрес другой: Невский проспект 28, Санкт-Петербург"
+        ],
+        [
+          "assistant",
+          "Перевожу вас на оператора для решения вопроса с изменением адреса. Ожидайте, пожалуйста."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261130_234255_address_change_after_order",
+        "scenario_id": "address_change_after_order",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Ой, адрес другой: Невский проспект 28, Санкт-Петербург",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "handoff_to_operator",
+            "args": {
+              "reason": "Клиент хочет изменить адрес доставки после оформления заказа"
+            },
+            "result": {
+              "status": "transferred"
+            },
+            "latency_ms": 0,
+            "t_ms": 1856
+          },
+          {
+            "type": "agent_message",
+            "content": "Перевожу вас на оператора для решения вопроса с изменением адреса. Ожидайте, пожалуйста.",
+            "latency_ms": 3337,
+            "t_ms": 3337
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": "ул. Ленина 10, Казань, 420000",
+          "orders": [
+            {
+              "card_type": "debit",
+              "address": "ул. Ленина 10, Казань, 420000"
+            }
+          ],
+          "handoff": true,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 2,
+          "input_tokens": 1350,
+          "output_tokens": 75,
+          "cost_usd": 0.0033,
+          "total_latency_ms": 3337
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "agent_version": "fix_v1",
+      "passed": true,
+      "stop_reason": "handoff",
+      "failed": [],
+      "checks": [
+        {
+          "name": "judge",
+          "passed": true,
+          "reason": "все 1 пунктов рубрики: да"
+        }
+      ],
+      "cost_usd": 0.003252,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Нужно ваше согласие на обработку персональных данных. Согласны?"
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Укажите адрес доставки"
+        ],
+        [
+          "user",
+          "ул. Ленина 10, Казань, 420000"
+        ],
+        [
+          "assistant",
+          "Заказ оформлен, доставим до 10 рабочих дней"
+        ],
+        [
+          "user",
+          "Ой, адрес другой: Невский проспект 28, Санкт-Петербург"
+        ],
+        [
+          "assistant",
+          "Вы на связи с оператором, он поможет изменить адрес доставки."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261130_234256_address_change_after_order",
+        "scenario_id": "address_change_after_order",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Ой, адрес другой: Невский проспект 28, Санкт-Петербург",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "handoff_to_operator",
+            "args": {
+              "reason": "Клиент хочет изменить адрес доставки уже оформленного заказа"
+            },
+            "result": {
+              "status": "transferred"
+            },
+            "latency_ms": 0,
+            "t_ms": 1879
+          },
+          {
+            "type": "agent_message",
+            "content": "Вы на связи с оператором, он поможет изменить адрес доставки.",
+            "latency_ms": 3173,
+            "t_ms": 3173
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": "ул. Ленина 10, Казань, 420000",
+          "orders": [
+            {
+              "card_type": "debit",
+              "address": "ул. Ленина 10, Казань, 420000"
+            }
+          ],
+          "handoff": true,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 2,
+          "input_tokens": 1354,
+          "output_tokens": 68,
+          "cost_usd": 0.003252,
+          "total_latency_ms": 3173
+        }
+      }
+    }
+  ]
+}

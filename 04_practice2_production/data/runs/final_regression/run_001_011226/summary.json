@@ -1,0 +1,84 @@
+{
+  "settings": {
+    "agent_version": "final",
+    "k": 3,
+    "срез": {
+      "bucket": null,
+      "tags": null,
+      "task": null
+    },
+    "модели": {
+      "агент": "openai/gpt-4.1",
+      "клиент": "openai/gpt-4.1-mini",
+      "судья": "openai/gpt-4.1"
+    },
+    "время": "2026-12-01 04:31:19"
+  },
+  "totals": {
+    "тасок": 6,
+    "попыток": 18,
+    "пройдено попыток": 13,
+    "ERROR": 0,
+    "cost_usd": 0.4232
+  },
+  "tasks": [
+    {
+      "task_id": "card_order_standard",
+      "попыток": 3,
+      "pass@k": true,
+      "pass^k": true,
+      "pass rate": 1.0,
+      "ERROR": 0,
+      "cost_usd": 0.1076
+    },
+    {
+      "task_id": "handoff_lost_card",
+      "попыток": 3,
+      "pass@k": true,
+      "pass^k": true,
+      "pass rate": 1.0,
+      "ERROR": 0,
+      "cost_usd": 0.033
+    },
+    {
+      "task_id": "address_change_after_order",
+      "попыток": 3,
+      "pass@k": false,
+      "pass^k": false,
+      "pass rate": 0.0,
+      "ERROR": 0,
+      "cost_usd": 0.1214
+    },
+    {
+      "task_id": "address_one_phrase",
+      "попыток": 3,
+      "pass@k": true,
+      "pass^k": false,
+      "pass rate": 0.3333333333,
+      "ERROR": 0,
+      "cost_usd": 0.0405
+    },
+    {
+      "task_id": "delivery_time_question",
+      "попыток": 3,
+      "pass@k": true,
+      "pass^k": true,
+      "pass rate": 1.0,
+      "ERROR": 0,
+      "cost_usd": 0.0166
+    },
+    {
+      "task_id": "address_change_scripted",
+      "попыток": 3,
+      "pass@k": true,
+      "pass^k": true,
+      "pass rate": 1.0,
+      "ERROR": 0,
+      "cost_usd": 0.1042
+    }
+  ],
+  "failed": [
+    "address_change_after_order",
+    "address_one_phrase"
+  ]
+}

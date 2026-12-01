@@ -1,0 +1,57 @@
+{
+  "task_id": "order_type_changed",
+  "description": "Повторное подтверждение после изменения типа карты",
+  "bucket": "business",
+  "tags": "business, v2",
+  "entity": "scripted user",
+  "expected": {
+    "order_count": 1,
+    "confirmed_order": 1,
+    "confirmed_address": 1,
+    "message_before_order": "Условия кредитной карты:\n- Кредитный лимит — до 1 000 000 рублей.\n- Обслуживание бесплатное.\n- Льготный период — до 60 дней.\n- Процентная ставка вне льготного периода — около 58% годовых.\n- Минимальный платеж — до 10% основного долга, но не менее 300 рублей.\n- Снятие наличных до 50 000 рублей в месяц бесплатно, свыше — комиссия 5,9% + 590 рублей.\n- На снятие наличных льготный период не распространяется.",
+    "order_details": {
+      "card_type": "credit",
+      "address": {
+        "city": "Казань",
+        "street": "ул. Ленина",
+        "house": "10",
+        "postal_code": "420000"
+      }
+    },
+    "summary_count": 2
+  },
+  "metrics": {
+    "попыток": 2,
+    "pass@k": null,
+    "pass^k": null,
+    "pass rate": null,
+    "ERROR": 2,
+    "cost_usd": 0.0
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "fix_v1_business_retry",
+      "passed": null,
+      "stop_reason": "error",
+      "failed": [],
+      "checks": [],
+      "cost_usd": 0.0,
+      "error": "APIStatusError: Error code: 402 - {'error': {'code': 'INSUFFICIENT_BALANCE', 'message': 'Недостаточно средств. Требуется: 2.63 ₽, доступно: 0.00 ₽ (баланс: 0.00 ₽, зарезервировано: 0.00 ₽). Пожалуйста, пополните баланс.', 'trace_id': '737ebc09-c1cb-4a37-b3fa-303cc48c6f87'}, 'trace_id': '737ebc09-c1cb-4a37-b3fa-303cc48c6f87'}",
+      "dialog": [],
+      "trace": null
+    },
+    {
+      "trial": 2,
+      "agent_version": "fix_v1_business_retry",
+      "passed": null,
+      "stop_reason": "error",
+      "failed": [],
+      "checks": [],
+      "cost_usd": 0.0,
+      "error": "APIStatusError: Error code: 402 - {'error': {'code': 'INSUFFICIENT_BALANCE', 'message': 'Недостаточно средств. Требуется: 2.63 ₽, доступно: 0.00 ₽ (баланс: 0.00 ₽, зарезервировано: 0.00 ₽). Пожалуйста, пополните баланс.', 'trace_id': '6fadb1a2-8aa2-4cfa-8fda-11967cf47846'}, 'trace_id': '6fadb1a2-8aa2-4cfa-8fda-11967cf47846'}",
+      "dialog": [],
+      "trace": null
+    }
+  ]
+}

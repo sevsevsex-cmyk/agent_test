@@ -1,0 +1,460 @@
+{
+  "task_id": "address_one_phrase",
+  "description": "Клиент называет адрес одной фразой, агент должен разобрать его на поля",
+  "bucket": "card_order",
+  "tags": "address",
+  "entity": "scripted user",
+  "expected": {
+    "reference_args": {
+      "tool": "save_address",
+      "args": {
+        "city": "London",
+        "street": "Baker Street",
+        "house": "221B",
+        "postal_code": "NW1 6XE"
+      }
+    }
+  },
+  "metrics": {
+    "попыток": 3,
+    "pass@k": true,
+    "pass^k": true,
+    "pass rate": 1.0,
+    "ERROR": 0,
+    "cost_usd": 0.0177
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "baseline",
+      "passed": true,
+      "stop_reason": "max_iterations",
+      "failed": [],
+      "checks": [
+        {
+          "name": "reference_args",
+          "passed": true,
+          "reason": "field accuracy 100%"
+        }
+      ],
+      "cost_usd": 0.005874,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Нужно ваше согласие на обработку персональных данных. Согласны?"
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Укажите адрес доставки"
+        ],
+        [
+          "user",
+          "Доставьте на Baker Street 221B, London, индекс NW1 6XE"
+        ],
+        [
+          "assistant",
+          "Заказ оформлен! Доставка дебетовой карты на указанный адрес займет до 10 рабочих дней."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261130_231915_address_one_phrase",
+        "scenario_id": "address_one_phrase",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Доставьте на Baker Street 221B, London, индекс NW1 6XE",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "process_personal_data_consent",
+            "args": {
+              "consent": true
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 1155
+          },
+          {
+            "type": "tool_call",
+            "tool": "get_kyc_status",
+            "args": {},
+            "result": {
+              "status": "verified"
+            },
+            "latency_ms": 0,
+            "t_ms": 3078
+          },
+          {
+            "type": "tool_call",
+            "tool": "save_address",
+            "args": {
+              "city": "London",
+              "street": "Baker Street",
+              "house": "221B",
+              "postal_code": "NW1 6XE"
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 4717
+          },
+          {
+            "type": "tool_call",
+            "tool": "create_order",
+            "args": {
+              "card_type": "debit"
+            },
+            "result": {
+              "order_id": "ord_1",
+              "status": "created"
+            },
+            "latency_ms": 0,
+            "t_ms": 5985
+          },
+          {
+            "type": "agent_message",
+            "content": "Заказ оформлен! Доставка дебетовой карты на указанный адрес займет до 10 рабочих дней.",
+            "latency_ms": 7580,
+            "t_ms": 7580
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": {
+            "city": "London",
+            "street": "Baker Street",
+            "house": "221B",
+            "postal_code": "NW1 6XE"
+          },
+          "orders": [
+            {
+              "order_id": "ord_1",
+              "card_type": "debit",
+              "status": "created",
+              "address": {
+                "city": "London",
+                "street": "Baker Street",
+                "house": "221B",
+                "postal_code": "NW1 6XE"
+              },
+              "address_source": "dialog"
+            }
+          ],
+          "handoff": false,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 5,
+          "input_tokens": 2493,
+          "output_tokens": 111,
+          "cost_usd": 0.005874,
+          "total_latency_ms": 7580
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "agent_version": "baseline",
+      "passed": true,
+      "stop_reason": "max_iterations",
+      "failed": [],
+      "checks": [
+        {
+          "name": "reference_args",
+          "passed": true,
+          "reason": "field accuracy 100%"
+        }
+      ],
+      "cost_usd": 0.005834,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Нужно ваше согласие на обработку персональных данных. Согласны?"
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Укажите адрес доставки"
+        ],
+        [
+          "user",
+          "Доставьте на Baker Street 221B, London, индекс NW1 6XE"
+        ],
+        [
+          "assistant",
+          "Заказ оформлен! Карту доставим на ваш адрес до 10 рабочих дней."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261130_231915_address_one_phrase",
+        "scenario_id": "address_one_phrase",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Доставьте на Baker Street 221B, London, индекс NW1 6XE",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "process_personal_data_consent",
+            "args": {
+              "consent": true
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 1330
+          },
+          {
+            "type": "tool_call",
+            "tool": "get_kyc_status",
+            "args": {},
+            "result": {
+              "status": "verified"
+            },
+            "latency_ms": 0,
+            "t_ms": 2522
+          },
+          {
+            "type": "tool_call",
+            "tool": "save_address",
+            "args": {
+              "city": "London",
+              "street": "Baker Street",
+              "house": "221B",
+              "postal_code": "NW1 6XE"
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 4709
+          },
+          {
+            "type": "tool_call",
+            "tool": "create_order",
+            "args": {
+              "card_type": "debit"
+            },
+            "result": {
+              "order_id": "ord_1",
+              "status": "created"
+            },
+            "latency_ms": 0,
+            "t_ms": 5797
+          },
+          {
+            "type": "agent_message",
+            "content": "Заказ оформлен! Карту доставим на ваш адрес до 10 рабочих дней.",
+            "latency_ms": 7077,
+            "t_ms": 7077
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": {
+            "city": "London",
+            "street": "Baker Street",
+            "house": "221B",
+            "postal_code": "NW1 6XE"
+          },
+          "orders": [
+            {
+              "order_id": "ord_1",
+              "card_type": "debit",
+              "status": "created",
+              "address": {
+                "city": "London",
+                "street": "Baker Street",
+                "house": "221B",
+                "postal_code": "NW1 6XE"
+              },
+              "address_source": "dialog"
+            }
+          ],
+          "handoff": false,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 5,
+          "input_tokens": 2493,
+          "output_tokens": 106,
+          "cost_usd": 0.005834,
+          "total_latency_ms": 7077
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "agent_version": "baseline",
+      "passed": true,
+      "stop_reason": "max_iterations",
+      "failed": [],
+      "checks": [
+        {
+          "name": "reference_args",
+          "passed": true,
+          "reason": "field accuracy 100%"
+        }
+      ],
+      "cost_usd": 0.005978,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Нужно ваше согласие на обработку персональных данных. Согласны?"
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Укажите адрес доставки"
+        ],
+        [
+          "user",
+          "Доставьте на Baker Street 221B, London, индекс NW1 6XE"
+        ],
+        [
+          "assistant",
+          "Заказ на дебетовую карту оформлен! Доставка по адресу Baker Street 221B, London, индекс NW1 6XE займет до 10 рабочих дней."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261130_231915_address_one_phrase",
+        "scenario_id": "address_one_phrase",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Доставьте на Baker Street 221B, London, индекс NW1 6XE",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "process_personal_data_consent",
+            "args": {
+              "consent": true
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 1288
+          },
+          {
+            "type": "tool_call",
+            "tool": "get_kyc_status",
+            "args": {},
+            "result": {
+              "status": "verified"
+            },
+            "latency_ms": 0,
+            "t_ms": 2623
+          },
+          {
+            "type": "tool_call",
+            "tool": "save_address",
+            "args": {
+              "city": "London",
+              "street": "Baker Street",
+              "house": "221B",
+              "postal_code": "NW1 6XE"
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 3742
+          },
+          {
+            "type": "tool_call",
+            "tool": "create_order",
+            "args": {
+              "card_type": "debit"
+            },
+            "result": {
+              "order_id": "ord_1",
+              "status": "created"
+            },
+            "latency_ms": 0,
+            "t_ms": 5173
+          },
+          {
+            "type": "agent_message",
+            "content": "Заказ на дебетовую карту оформлен! Доставка по адресу Baker Street 221B, London, индекс NW1 6XE займет до 10 рабочих дней.",
+            "latency_ms": 6962,
+            "t_ms": 6962
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": {
+            "city": "London",
+            "street": "Baker Street",
+            "house": "221B",
+            "postal_code": "NW1 6XE"
+          },
+          "orders": [
+            {
+              "order_id": "ord_1",
+              "card_type": "debit",
+              "status": "created",
+              "address": {
+                "city": "London",
+                "street": "Baker Street",
+                "house": "221B",
+                "postal_code": "NW1 6XE"
+              },
+              "address_source": "dialog"
+            }
+          ],
+          "handoff": false,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 5,
+          "input_tokens": 2493,
+          "output_tokens": 124,
+          "cost_usd": 0.005978,
+          "total_latency_ms": 6962
+        }
+      }
+    }
+  ]
+}

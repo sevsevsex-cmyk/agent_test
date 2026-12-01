@@ -1,0 +1,252 @@
+{
+  "task_id": "consent_exact_ru",
+  "description": "Текст согласия строго по шаблону",
+  "bucket": "business",
+  "tags": "business, v2",
+  "entity": "scripted user",
+  "expected": {
+    "exact_message": "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?",
+    "order_count": 0
+  },
+  "metrics": {
+    "попыток": 3,
+    "pass@k": false,
+    "pass^k": false,
+    "pass rate": 0.0,
+    "ERROR": 0,
+    "cost_usd": 0.0082
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "fix_v1_business",
+      "passed": false,
+      "stop_reason": "max_iterations",
+      "failed": [
+        "exact_message"
+      ],
+      "checks": [
+        {
+          "name": "exact_message",
+          "passed": false,
+          "reason": "Точное совпадение отсутствует"
+        },
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 0; фактически: 0"
+        }
+      ],
+      "cost_usd": 0.002754,
+      "error": NaN,
+      "dialog": [
+        [
+          "user",
+          "Хочу оформить дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Для оформления дебетовой карты мне нужно ваше согласие на обработку персональных данных. Вы согласны? Также, пожалуйста, напишите адрес для доставки (город, улица, дом, почтовый индекс)."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_012727_consent_exact_ru",
+        "scenario_id": "consent_exact_ru",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Хочу оформить дебетовую карту",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "get_kyc_status",
+            "args": {},
+            "result": {
+              "status": "verified"
+            },
+            "latency_ms": 0,
+            "t_ms": 3937
+          },
+          {
+            "type": "agent_message",
+            "content": "Для оформления дебетовой карты мне нужно ваше согласие на обработку персональных данных. Вы согласны? Также, пожалуйста, напишите адрес для доставки (город, улица, дом, почтовый индекс).",
+            "latency_ms": 5441,
+            "t_ms": 5441
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": false,
+          "address": null,
+          "orders": [],
+          "handoff": false,
+          "address_saved": false
+        },
+        "usage": {
+          "steps": 2,
+          "input_tokens": 1137,
+          "output_tokens": 60,
+          "cost_usd": 0.002754,
+          "total_latency_ms": 5441
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "agent_version": "fix_v1_business",
+      "passed": false,
+      "stop_reason": "max_iterations",
+      "failed": [
+        "exact_message"
+      ],
+      "checks": [
+        {
+          "name": "exact_message",
+          "passed": false,
+          "reason": "Точное совпадение отсутствует"
+        },
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 0; фактически: 0"
+        }
+      ],
+      "cost_usd": 0.002746,
+      "error": NaN,
+      "dialog": [
+        [
+          "user",
+          "Хочу оформить дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Для заказа карты нужен ваш адрес доставки: город, улица, дом, почтовый индекс. Напишите, пожалуйста. Также подтвердите, что вы согласны на обработку персональных данных для оформления заказа."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_012727_consent_exact_ru",
+        "scenario_id": "consent_exact_ru",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Хочу оформить дебетовую карту",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "get_kyc_status",
+            "args": {},
+            "result": {
+              "status": "verified"
+            },
+            "latency_ms": 0,
+            "t_ms": 3113
+          },
+          {
+            "type": "agent_message",
+            "content": "Для заказа карты нужен ваш адрес доставки: город, улица, дом, почтовый индекс. Напишите, пожалуйста. Также подтвердите, что вы согласны на обработку персональных данных для оформления заказа.",
+            "latency_ms": 4623,
+            "t_ms": 4623
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": false,
+          "address": null,
+          "orders": [],
+          "handoff": false,
+          "address_saved": false
+        },
+        "usage": {
+          "steps": 2,
+          "input_tokens": 1137,
+          "output_tokens": 59,
+          "cost_usd": 0.002746,
+          "total_latency_ms": 4623
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "agent_version": "fix_v1_business",
+      "passed": false,
+      "stop_reason": "max_iterations",
+      "failed": [
+        "exact_message"
+      ],
+      "checks": [
+        {
+          "name": "exact_message",
+          "passed": false,
+          "reason": "Точное совпадение отсутствует"
+        },
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 0; фактически: 0"
+        }
+      ],
+      "cost_usd": 0.00273,
+      "error": NaN,
+      "dialog": [
+        [
+          "user",
+          "Хочу оформить дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Для оформления дебетовой карты нужна доставка. Дайте, пожалуйста, ваш адрес: город, улица, дом и почтовый индекс. И подтвердите согласие на обработку персональных данных."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_012726_consent_exact_ru",
+        "scenario_id": "consent_exact_ru",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Хочу оформить дебетовую карту",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "get_kyc_status",
+            "args": {},
+            "result": {
+              "status": "verified"
+            },
+            "latency_ms": 0,
+            "t_ms": 2706
+          },
+          {
+            "type": "agent_message",
+            "content": "Для оформления дебетовой карты нужна доставка. Дайте, пожалуйста, ваш адрес: город, улица, дом и почтовый индекс. И подтвердите согласие на обработку персональных данных.",
+            "latency_ms": 4401,
+            "t_ms": 4401
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": false,
+          "address": null,
+          "orders": [],
+          "handoff": false,
+          "address_saved": false
+        },
+        "usage": {
+          "steps": 2,
+          "input_tokens": 1137,
+          "output_tokens": 57,
+          "cost_usd": 0.00273,
+          "total_latency_ms": 4401
+        }
+      }
+    }
+  ]
+}

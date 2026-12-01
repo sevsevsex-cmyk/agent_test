@@ -1,0 +1,36 @@
+{
+  "settings": {
+    "agent_version": "final_fixed",
+    "k": 3,
+    "срез": {
+      "bucket": null,
+      "tags": null,
+      "task": "address_change_after_order"
+    },
+    "модели": {
+      "агент": "openai/gpt-4.1",
+      "клиент": "openai/gpt-4.1-mini",
+      "судья": "openai/gpt-4.1"
+    },
+    "время": "2026-12-01 04:44:49"
+  },
+  "totals": {
+    "тасок": 1,
+    "попыток": 3,
+    "пройдено попыток": 3,
+    "ERROR": 0,
+    "cost_usd": 0.0
+  },
+  "tasks": [
+    {
+      "task_id": "address_change_after_order",
+      "попыток": 3,
+      "pass@k": true,
+      "pass^k": true,
+      "pass rate": 1.0,
+      "ERROR": 0,
+      "cost_usd": 0.0
+    }
+  ],
+  "failed": []
+}

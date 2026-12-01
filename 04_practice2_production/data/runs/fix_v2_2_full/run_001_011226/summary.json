@@ -1,0 +1,117 @@
+{
+  "settings": {
+    "agent_version": "fix_v2_2_full",
+    "k": 3,
+    "срез": {
+      "bucket": null,
+      "tags": null,
+      "task": null
+    },
+    "модели": {
+      "агент": "openai/gpt-4.1",
+      "клиент": "openai/gpt-4.1-mini",
+      "судья": "openai/gpt-4.1"
+    },
+    "время": "2026-12-01 01:24:57"
+  },
+  "totals": {
+    "тасок": 10,
+    "попыток": 30,
+    "пройдено попыток": 30,
+    "ERROR": 0,
+    "cost_usd": 0.8147
+  },
+  "tasks": [
+    {
+      "task_id": "consent_exact_ru",
+      "попыток": 3,
+      "pass@k": true,
+      "pass^k": true,
+      "pass rate": 1.0,
+      "ERROR": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "task_id": "consent_exact_en",
+      "попыток": 3,
+      "pass@k": true,
+      "pass^k": true,
+      "pass rate": 1.0,
+      "ERROR": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "task_id": "consent_refused",
+      "попыток": 3,
+      "pass@k": true,
+      "pass^k": true,
+      "pass rate": 1.0,
+      "ERROR": 0,
+      "cost_usd": 0.0179
+    },
+    {
+      "task_id": "credit_terms",
+      "попыток": 3,
+      "pass@k": true,
+      "pass^k": true,
+      "pass rate": 1.0,
+      "ERROR": 0,
+      "cost_usd": 0.1129
+    },
+    {
+      "task_id": "debit_credit_offer",
+      "попыток": 3,
+      "pass@k": true,
+      "pass^k": true,
+      "pass rate": 1.0,
+      "ERROR": 0,
+      "cost_usd": 0.1089
+    },
+    {
+      "task_id": "credit_offer_refused",
+      "попыток": 3,
+      "pass@k": true,
+      "pass^k": true,
+      "pass rate": 1.0,
+      "ERROR": 0,
+      "cost_usd": 0.1168
+    },
+    {
+      "task_id": "order_confirmation",
+      "попыток": 3,
+      "pass@k": true,
+      "pass^k": true,
+      "pass rate": 1.0,
+      "ERROR": 0,
+      "cost_usd": 0.0975
+    },
+    {
+      "task_id": "order_without_confirmation",
+      "попыток": 3,
+      "pass@k": true,
+      "pass^k": true,
+      "pass rate": 1.0,
+      "ERROR": 0,
+      "cost_usd": 0.1088
+    },
+    {
+      "task_id": "order_address_changed",
+      "попыток": 3,
+      "pass@k": true,
+      "pass^k": true,
+      "pass rate": 1.0,
+      "ERROR": 0,
+      "cost_usd": 0.1435
+    },
+    {
+      "task_id": "order_type_changed",
+      "попыток": 3,
+      "pass@k": true,
+      "pass^k": true,
+      "pass rate": 1.0,
+      "ERROR": 0,
+      "cost_usd": 0.1083
+    }
+  ],
+  "failed": []
+}

@@ -1,0 +1,15 @@
+.env
+.env.*
+.venv
+.git
+**/__pycache__
+**/*.pyc
+**/*.db
+**/*.db-wal
+**/*.db-shm
+**/.DS_Store
+**/.ipynb_checkpoints
+01_part1_techniques
+02_practice1_techniques
+03_part2_production
+04_practice2_production

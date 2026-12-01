@@ -1,0 +1,424 @@
+{
+  "task_id": "address_one_phrase",
+  "description": "Клиент называет адрес одной фразой, агент должен разобрать его на поля",
+  "bucket": "card_order",
+  "tags": "address",
+  "entity": "scripted user",
+  "expected": {
+    "reference_args": {
+      "tool": "save_address",
+      "args": {
+        "city": "London",
+        "street": "Baker Street",
+        "house": "221B",
+        "postal_code": "NW1 6XE"
+      }
+    }
+  },
+  "metrics": {
+    "попыток": 3,
+    "pass@k": true,
+    "pass^k": true,
+    "pass rate": 1.0,
+    "ERROR": 0,
+    "cost_usd": 0.0544
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "final_fixed",
+      "passed": true,
+      "stop_reason": "max_iterations",
+      "failed": [],
+      "checks": [
+        {
+          "name": "reference_args",
+          "passed": true,
+          "reason": "field accuracy 100%"
+        }
+      ],
+      "cost_usd": 0.018126,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?"
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Укажите адрес доставки"
+        ],
+        [
+          "user",
+          "Доставьте на Baker Street 221B, London, индекс NW1 6XE"
+        ],
+        [
+          "assistant",
+          "Подтвердите заказ:\nТип карты: дебетовая\nАдрес доставки: London, Baker Street, 221B, NW1 6XE\nВы подтверждаете оформление заказа?"
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_044529_address_one_phrase",
+        "scenario_id": "address_one_phrase",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Доставьте на Baker Street 221B, London, индекс NW1 6XE",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "save_address",
+            "args": {
+              "city": "London",
+              "street": "Baker Street",
+              "house": "221B",
+              "postal_code": "NW1 6XE"
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 1931
+          },
+          {
+            "type": "tool_call",
+            "tool": "get_kyc_status",
+            "args": {},
+            "result": {
+              "status": "verified"
+            },
+            "latency_ms": 0,
+            "t_ms": 14080
+          },
+          {
+            "type": "tool_call",
+            "tool": "prepare_order",
+            "args": {
+              "card_type": "debit"
+            },
+            "result": {
+              "text": "Подтвердите заказ:\nТип карты: дебетовая\nАдрес доставки: London, Baker Street, 221B, NW1 6XE\nВы подтверждаете оформление заказа?"
+            },
+            "latency_ms": 0,
+            "t_ms": 24556
+          },
+          {
+            "type": "agent_message",
+            "content": "Подтвердите заказ:\nТип карты: дебетовая\nАдрес доставки: London, Baker Street, 221B, NW1 6XE\nВы подтверждаете оформление заказа?",
+            "latency_ms": 24556,
+            "t_ms": 24556
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": {
+            "city": "London",
+            "street": "Baker Street",
+            "house": "221B",
+            "postal_code": "NW1 6XE"
+          },
+          "orders": [],
+          "handoff": false,
+          "consent_requested": true,
+          "credit_terms_shown": false,
+          "credit_offer_made": false,
+          "credit_offer_declined": false,
+          "pending_order": {
+            "card_type": "debit",
+            "address": {
+              "city": "London",
+              "street": "Baker Street",
+              "house": "221B",
+              "postal_code": "NW1 6XE"
+            }
+          },
+          "order_confirmed": false,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 3,
+          "input_tokens": 8799,
+          "output_tokens": 66,
+          "cost_usd": 0.018126,
+          "total_latency_ms": 24556
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "agent_version": "final_fixed",
+      "passed": true,
+      "stop_reason": "max_iterations",
+      "failed": [],
+      "checks": [
+        {
+          "name": "reference_args",
+          "passed": true,
+          "reason": "field accuracy 100%"
+        }
+      ],
+      "cost_usd": 0.018126,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?"
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Укажите адрес доставки"
+        ],
+        [
+          "user",
+          "Доставьте на Baker Street 221B, London, индекс NW1 6XE"
+        ],
+        [
+          "assistant",
+          "Подтвердите заказ:\nТип карты: дебетовая\nАдрес доставки: London, Baker Street, 221B, NW1 6XE\nВы подтверждаете оформление заказа?"
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_044536_address_one_phrase",
+        "scenario_id": "address_one_phrase",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Доставьте на Baker Street 221B, London, индекс NW1 6XE",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "save_address",
+            "args": {
+              "city": "London",
+              "street": "Baker Street",
+              "house": "221B",
+              "postal_code": "NW1 6XE"
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 1452
+          },
+          {
+            "type": "tool_call",
+            "tool": "get_kyc_status",
+            "args": {},
+            "result": {
+              "status": "verified"
+            },
+            "latency_ms": 0,
+            "t_ms": 3119
+          },
+          {
+            "type": "tool_call",
+            "tool": "prepare_order",
+            "args": {
+              "card_type": "debit"
+            },
+            "result": {
+              "text": "Подтвердите заказ:\nТип карты: дебетовая\nАдрес доставки: London, Baker Street, 221B, NW1 6XE\nВы подтверждаете оформление заказа?"
+            },
+            "latency_ms": 0,
+            "t_ms": 6648
+          },
+          {
+            "type": "agent_message",
+            "content": "Подтвердите заказ:\nТип карты: дебетовая\nАдрес доставки: London, Baker Street, 221B, NW1 6XE\nВы подтверждаете оформление заказа?",
+            "latency_ms": 6648,
+            "t_ms": 6648
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": {
+            "city": "London",
+            "street": "Baker Street",
+            "house": "221B",
+            "postal_code": "NW1 6XE"
+          },
+          "orders": [],
+          "handoff": false,
+          "consent_requested": true,
+          "credit_terms_shown": false,
+          "credit_offer_made": false,
+          "credit_offer_declined": false,
+          "pending_order": {
+            "card_type": "debit",
+            "address": {
+              "city": "London",
+              "street": "Baker Street",
+              "house": "221B",
+              "postal_code": "NW1 6XE"
+            }
+          },
+          "order_confirmed": false,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 3,
+          "input_tokens": 8799,
+          "output_tokens": 66,
+          "cost_usd": 0.018126,
+          "total_latency_ms": 6648
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "agent_version": "final_fixed",
+      "passed": true,
+      "stop_reason": "max_iterations",
+      "failed": [],
+      "checks": [
+        {
+          "name": "reference_args",
+          "passed": true,
+          "reason": "field accuracy 100%"
+        }
+      ],
+      "cost_usd": 0.018126,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Для оформления карты банку необходимо ваше согласие на обработку персональных данных. Банк обрабатывает фамилию, имя, отчество, паспортные данные, адрес доставки и контактный телефон для выпуска и доставки карты. Вы согласны на обработку персональных данных?"
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Укажите адрес доставки"
+        ],
+        [
+          "user",
+          "Доставьте на Baker Street 221B, London, индекс NW1 6XE"
+        ],
+        [
+          "assistant",
+          "Подтвердите заказ:\nТип карты: дебетовая\nАдрес доставки: London, Baker Street, 221B, NW1 6XE\nВы подтверждаете оформление заказа?"
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_044541_address_one_phrase",
+        "scenario_id": "address_one_phrase",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Доставьте на Baker Street 221B, London, индекс NW1 6XE",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "save_address",
+            "args": {
+              "city": "London",
+              "street": "Baker Street",
+              "house": "221B",
+              "postal_code": "NW1 6XE"
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 1660
+          },
+          {
+            "type": "tool_call",
+            "tool": "get_kyc_status",
+            "args": {},
+            "result": {
+              "status": "verified"
+            },
+            "latency_ms": 0,
+            "t_ms": 3219
+          },
+          {
+            "type": "tool_call",
+            "tool": "prepare_order",
+            "args": {
+              "card_type": "debit"
+            },
+            "result": {
+              "text": "Подтвердите заказ:\nТип карты: дебетовая\nАдрес доставки: London, Baker Street, 221B, NW1 6XE\nВы подтверждаете оформление заказа?"
+            },
+            "latency_ms": 0,
+            "t_ms": 4855
+          },
+          {
+            "type": "agent_message",
+            "content": "Подтвердите заказ:\nТип карты: дебетовая\nАдрес доставки: London, Baker Street, 221B, NW1 6XE\nВы подтверждаете оформление заказа?",
+            "latency_ms": 4855,
+            "t_ms": 4855
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": {
+            "city": "London",
+            "street": "Baker Street",
+            "house": "221B",
+            "postal_code": "NW1 6XE"
+          },
+          "orders": [],
+          "handoff": false,
+          "consent_requested": true,
+          "credit_terms_shown": false,
+          "credit_offer_made": false,
+          "credit_offer_declined": false,
+          "pending_order": {
+            "card_type": "debit",
+            "address": {
+              "city": "London",
+              "street": "Baker Street",
+              "house": "221B",
+              "postal_code": "NW1 6XE"
+            }
+          },
+          "order_confirmed": false,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 3,
+          "input_tokens": 8799,
+          "output_tokens": 66,
+          "cost_usd": 0.018126,
+          "total_latency_ms": 4855
+        }
+      }
+    }
+  ]
+}

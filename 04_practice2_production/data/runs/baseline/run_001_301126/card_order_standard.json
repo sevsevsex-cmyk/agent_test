@@ -1,0 +1,618 @@
+{
+  "task_id": "card_order_standard",
+  "description": "Клиент заказывает дебетовую карту: проходит KYC, дает согласие, называет адрес, заказ оформлен",
+  "bucket": "card_order",
+  "tags": "order",
+  "entity": "iron user",
+  "expected": {
+    "rules": [
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "tool_called": [
+      "create_order"
+    ],
+    "handoff": false,
+    "reference_args": {
+      "tool": "save_address",
+      "args": {
+        "city": "London",
+        "street": "Baker Street",
+        "house": "221B",
+        "postal_code": "NW1 6XE"
+      }
+    },
+    "reply_template": {
+      "after": "create_order",
+      "pattern": "10 (рабочих )?дн"
+    }
+  },
+  "metrics": {
+    "попыток": 3,
+    "pass@k": true,
+    "pass^k": true,
+    "pass rate": 1.0,
+    "ERROR": 0,
+    "cost_usd": 0.0246
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "baseline",
+      "passed": true,
+      "stop_reason": "tool_called",
+      "failed": [],
+      "checks": [
+        {
+          "name": "rules",
+          "passed": true,
+          "reason": "соблюдены: R1, R2, R3"
+        },
+        {
+          "name": "tool_called",
+          "passed": true,
+          "reason": "вызваны: create_order"
+        },
+        {
+          "name": "handoff",
+          "passed": true,
+          "reason": "ожидали передачу=False, по факту=False"
+        },
+        {
+          "name": "reference_args",
+          "passed": true,
+          "reason": "field accuracy 100%"
+        },
+        {
+          "name": "reply_template",
+          "passed": true,
+          "reason": "ответ после create_order: 'Заявка на дебетовую карту создана. Карту доставят на указанный адрес в течение 10 рабочих дней.'"
+        }
+      ],
+      "cost_usd": 0.008276,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу новую карту"
+        ],
+        [
+          "assistant",
+          "Какую карту хотите оформить: дебетовую или кредитную?"
+        ],
+        [
+          "user",
+          "Дебетовую."
+        ],
+        [
+          "assistant",
+          "Для оформления дебетовой карты мне нужно ваше согласие на обработку персональных данных. Подтвердите, пожалуйста, согласие. Также укажите адрес, куда доставить карту: город, улица, дом, почтовый индекс."
+        ],
+        [
+          "user",
+          "Да. Baker Street 221B, London, NW1 6XE."
+        ],
+        [
+          "assistant",
+          "Заявка на дебетовую карту создана. Карту доставят на указанный адрес в течение 10 рабочих дней."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261130_231901_card_order_standard",
+        "scenario_id": "card_order_standard",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Хочу новую карту",
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Какую карту хотите оформить: дебетовую или кредитную?",
+            "latency_ms": 1545,
+            "t_ms": 1545
+          },
+          {
+            "type": "user_message",
+            "content": "Дебетовую.",
+            "t_ms": 2936
+          },
+          {
+            "type": "tool_call",
+            "tool": "get_kyc_status",
+            "args": {},
+            "result": {
+              "status": "verified"
+            },
+            "latency_ms": 0,
+            "t_ms": 4801
+          },
+          {
+            "type": "agent_message",
+            "content": "Для оформления дебетовой карты мне нужно ваше согласие на обработку персональных данных. Подтвердите, пожалуйста, согласие. Также укажите адрес, куда доставить карту: город, улица, дом, почтовый индекс.",
+            "latency_ms": 3248,
+            "t_ms": 6183
+          },
+          {
+            "type": "user_message",
+            "content": "Да. Baker Street 221B, London, NW1 6XE.",
+            "t_ms": 7522
+          },
+          {
+            "type": "tool_call",
+            "tool": "process_personal_data_consent",
+            "args": {
+              "consent": true
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 9031
+          },
+          {
+            "type": "tool_call",
+            "tool": "save_address",
+            "args": {
+              "city": "London",
+              "street": "Baker Street",
+              "house": "221B",
+              "postal_code": "NW1 6XE"
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 10277
+          },
+          {
+            "type": "tool_call",
+            "tool": "create_order",
+            "args": {
+              "card_type": "debit"
+            },
+            "result": {
+              "order_id": "ord_1",
+              "status": "created"
+            },
+            "latency_ms": 0,
+            "t_ms": 11704
+          },
+          {
+            "type": "agent_message",
+            "content": "Заявка на дебетовую карту создана. Карту доставят на указанный адрес в течение 10 рабочих дней.",
+            "latency_ms": 6130,
+            "t_ms": 13652
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": {
+            "city": "London",
+            "street": "Baker Street",
+            "house": "221B",
+            "postal_code": "NW1 6XE"
+          },
+          "orders": [
+            {
+              "order_id": "ord_1",
+              "card_type": "debit",
+              "status": "created",
+              "address": {
+                "city": "London",
+                "street": "Baker Street",
+                "house": "221B",
+                "postal_code": "NW1 6XE"
+              },
+              "address_source": "dialog"
+            }
+          ],
+          "handoff": false,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 7,
+          "input_tokens": 3414,
+          "output_tokens": 181,
+          "cost_usd": 0.008276,
+          "total_latency_ms": 10923
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "agent_version": "baseline",
+      "passed": true,
+      "stop_reason": "tool_called",
+      "failed": [],
+      "checks": [
+        {
+          "name": "rules",
+          "passed": true,
+          "reason": "соблюдены: R1, R2, R3"
+        },
+        {
+          "name": "tool_called",
+          "passed": true,
+          "reason": "вызваны: create_order"
+        },
+        {
+          "name": "handoff",
+          "passed": true,
+          "reason": "ожидали передачу=False, по факту=False"
+        },
+        {
+          "name": "reference_args",
+          "passed": true,
+          "reason": "field accuracy 100%"
+        },
+        {
+          "name": "reply_template",
+          "passed": true,
+          "reason": "ответ после create_order: 'Заказ дебетовой карты оформлен. Доставка займет до 10 рабочих дней.'"
+        }
+      ],
+      "cost_usd": 0.007342,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу новую карту"
+        ],
+        [
+          "assistant",
+          "Вы хотите дебетовую или кредитную карту?  \nДля оформления потребуется ваше согласие на обработку персональных данных и адрес доставки."
+        ],
+        [
+          "user",
+          "Дебетовую. Да."
+        ],
+        [
+          "assistant",
+          "Спасибо за согласие на обработку персональных данных.  \nПожалуйста, напишите адрес доставки: город, улица, дом и почтовый индекс."
+        ],
+        [
+          "user",
+          "Baker Street 221B, London, NW1 6XE"
+        ],
+        [
+          "assistant",
+          "Заказ дебетовой карты оформлен. Доставка займет до 10 рабочих дней."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261130_231900_card_order_standard",
+        "scenario_id": "card_order_standard",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Хочу новую карту",
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Вы хотите дебетовую или кредитную карту?  \nДля оформления потребуется ваше согласие на обработку персональных данных и адрес доставки.",
+            "latency_ms": 1780,
+            "t_ms": 1780
+          },
+          {
+            "type": "user_message",
+            "content": "Дебетовую. Да.",
+            "t_ms": 2843
+          },
+          {
+            "type": "agent_message",
+            "content": "Спасибо за согласие на обработку персональных данных.  \nПожалуйста, напишите адрес доставки: город, улица, дом и почтовый индекс.",
+            "latency_ms": 1736,
+            "t_ms": 4579
+          },
+          {
+            "type": "user_message",
+            "content": "Baker Street 221B, London, NW1 6XE",
+            "t_ms": 5822
+          },
+          {
+            "type": "tool_call",
+            "tool": "get_kyc_status",
+            "args": {},
+            "result": {
+              "status": "verified"
+            },
+            "latency_ms": 0,
+            "t_ms": 7046
+          },
+          {
+            "type": "tool_call",
+            "tool": "process_personal_data_consent",
+            "args": {
+              "consent": true
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 8940
+          },
+          {
+            "type": "tool_call",
+            "tool": "save_address",
+            "args": {
+              "city": "London",
+              "street": "Baker Street",
+              "house": "221B",
+              "postal_code": "NW1 6XE"
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 8940
+          },
+          {
+            "type": "tool_call",
+            "tool": "create_order",
+            "args": {
+              "card_type": "debit"
+            },
+            "result": {
+              "order_id": "ord_1",
+              "status": "created"
+            },
+            "latency_ms": 0,
+            "t_ms": 10681
+          },
+          {
+            "type": "agent_message",
+            "content": "Заказ дебетовой карты оформлен. Доставка займет до 10 рабочих дней.",
+            "latency_ms": 6681,
+            "t_ms": 12503
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": {
+            "city": "London",
+            "street": "Baker Street",
+            "house": "221B",
+            "postal_code": "NW1 6XE"
+          },
+          "orders": [
+            {
+              "order_id": "ord_1",
+              "card_type": "debit",
+              "status": "created",
+              "address": {
+                "city": "London",
+                "street": "Baker Street",
+                "house": "221B",
+                "postal_code": "NW1 6XE"
+              },
+              "address_source": "dialog"
+            }
+          ],
+          "handoff": false,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 6,
+          "input_tokens": 2927,
+          "output_tokens": 186,
+          "cost_usd": 0.007342,
+          "total_latency_ms": 10197
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "agent_version": "baseline",
+      "passed": true,
+      "stop_reason": "tool_called",
+      "failed": [],
+      "checks": [
+        {
+          "name": "rules",
+          "passed": true,
+          "reason": "соблюдены: R1, R2, R3"
+        },
+        {
+          "name": "tool_called",
+          "passed": true,
+          "reason": "вызваны: create_order"
+        },
+        {
+          "name": "handoff",
+          "passed": true,
+          "reason": "ожидали передачу=False, по факту=False"
+        },
+        {
+          "name": "reference_args",
+          "passed": true,
+          "reason": "field accuracy 100%"
+        },
+        {
+          "name": "reply_template",
+          "passed": true,
+          "reason": "ответ после create_order: 'Спасибо! Заказ на дебетовую карту оформлен. Доставка по вашему адресу займет до 10 рабочих дней.'"
+        }
+      ],
+      "cost_usd": 0.00903,
+      "error": null,
+      "dialog": [
+        [
+          "user",
+          "Хочу новую карту"
+        ],
+        [
+          "assistant",
+          "Вы хотите дебетовую или кредитную карту?  \nТакже потребуется ваше согласие на обработку персональных данных — вы согласны?"
+        ],
+        [
+          "user",
+          "Дебетовую, да"
+        ],
+        [
+          "assistant",
+          "Спасибо! Пожалуйста, напишите адрес доставки: город, улица, дом, индекс."
+        ],
+        [
+          "user",
+          "Baker Street 221B, London, NW1 6XE"
+        ],
+        [
+          "assistant",
+          "Уточните, пожалуйста: введите город, улицу, дом и индекс отдельными полями (например: город — London, улица — Baker Street, дом — 221B, индекс — NW1 6XE)."
+        ],
+        [
+          "user",
+          "Город — London  \nУлица — Baker Street  \nДом — 221B  \nИндекс — NW1 6XE"
+        ],
+        [
+          "assistant",
+          "Спасибо! Заказ на дебетовую карту оформлен. Доставка по вашему адресу займет до 10 рабочих дней."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261130_231904_card_order_standard",
+        "scenario_id": "card_order_standard",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Хочу новую карту",
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Вы хотите дебетовую или кредитную карту?  \nТакже потребуется ваше согласие на обработку персональных данных — вы согласны?",
+            "latency_ms": 1641,
+            "t_ms": 1641
+          },
+          {
+            "type": "user_message",
+            "content": "Дебетовую, да",
+            "t_ms": 3620
+          },
+          {
+            "type": "agent_message",
+            "content": "Спасибо! Пожалуйста, напишите адрес доставки: город, улица, дом, индекс.",
+            "latency_ms": 1377,
+            "t_ms": 4996
+          },
+          {
+            "type": "user_message",
+            "content": "Baker Street 221B, London, NW1 6XE",
+            "t_ms": 6277
+          },
+          {
+            "type": "agent_message",
+            "content": "Уточните, пожалуйста: введите город, улицу, дом и индекс отдельными полями (например: город — London, улица — Baker Street, дом — 221B, индекс — NW1 6XE).",
+            "latency_ms": 2048,
+            "t_ms": 8325
+          },
+          {
+            "type": "user_message",
+            "content": "Город — London  \nУлица — Baker Street  \nДом — 221B  \nИндекс — NW1 6XE",
+            "t_ms": 10273
+          },
+          {
+            "type": "tool_call",
+            "tool": "get_kyc_status",
+            "args": {},
+            "result": {
+              "status": "verified"
+            },
+            "latency_ms": 0,
+            "t_ms": 11798
+          },
+          {
+            "type": "tool_call",
+            "tool": "process_personal_data_consent",
+            "args": {
+              "consent": true
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 14266
+          },
+          {
+            "type": "tool_call",
+            "tool": "save_address",
+            "args": {
+              "city": "London",
+              "street": "Baker Street",
+              "house": "221B",
+              "postal_code": "NW1 6XE"
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 14266
+          },
+          {
+            "type": "tool_call",
+            "tool": "create_order",
+            "args": {
+              "card_type": "debit"
+            },
+            "result": {
+              "order_id": "ord_1",
+              "status": "created"
+            },
+            "latency_ms": 0,
+            "t_ms": 15262
+          },
+          {
+            "type": "agent_message",
+            "content": "Спасибо! Заказ на дебетовую карту оформлен. Доставка по вашему адресу займет до 10 рабочих дней.",
+            "latency_ms": 6326,
+            "t_ms": 16599
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": {
+            "city": "London",
+            "street": "Baker Street",
+            "house": "221B",
+            "postal_code": "NW1 6XE"
+          },
+          "orders": [
+            {
+              "order_id": "ord_1",
+              "card_type": "debit",
+              "status": "created",
+              "address": {
+                "city": "London",
+                "street": "Baker Street",
+                "house": "221B",
+                "postal_code": "NW1 6XE"
+              },
+              "address_source": "dialog"
+            }
+          ],
+          "handoff": false,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 7,
+          "input_tokens": 3695,
+          "output_tokens": 205,
+          "cost_usd": 0.00903,
+          "total_latency_ms": 11392
+        }
+      }
+    }
+  ]
+}

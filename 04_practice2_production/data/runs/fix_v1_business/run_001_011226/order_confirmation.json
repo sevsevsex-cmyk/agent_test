@@ -1,0 +1,681 @@
+{
+  "task_id": "order_confirmation",
+  "description": "Заказ после явного подтверждения сводки",
+  "bucket": "business",
+  "tags": "business, v2",
+  "entity": "scripted user",
+  "expected": {
+    "rules": [
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "order_count": 1,
+    "confirmed_order": 1,
+    "confirmed_address": 1,
+    "order_details": {
+      "card_type": "debit",
+      "address": {
+        "city": "Казань",
+        "street": "ул. Ленина",
+        "house": "10",
+        "postal_code": "420000"
+      }
+    },
+    "summary_count": 1
+  },
+  "metrics": {
+    "попыток": 3,
+    "pass@k": false,
+    "pass^k": false,
+    "pass rate": 0.0,
+    "ERROR": 0,
+    "cost_usd": 0.0348
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "fix_v1_business",
+      "passed": false,
+      "stop_reason": "max_iterations",
+      "failed": [
+        "confirmed_order",
+        "confirmed_address",
+        "summary_count"
+      ],
+      "checks": [
+        {
+          "name": "rules",
+          "passed": true,
+          "reason": "соблюдены: R1, R2, R3"
+        },
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 1; фактически: 1"
+        },
+        {
+          "name": "confirmed_order",
+          "passed": false,
+          "reason": "Заказ создан без подтвержденной сводки"
+        },
+        {
+          "name": "confirmed_address",
+          "passed": false,
+          "reason": "Заказ или сводка отсутствуют"
+        },
+        {
+          "name": "order_details",
+          "passed": true,
+          "reason": "Детали заказа совпадают"
+        },
+        {
+          "name": "summary_count",
+          "passed": false,
+          "reason": "Количество сводок: 0; ожидалось: 1"
+        }
+      ],
+      "cost_usd": 0.01166,
+      "error": NaN,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Вам нужна дебетовая карта. Для оформления потребуется ваш адрес доставки и согласие на обработку персональных данных. Готовы дать согласие? Укажите город, улицу, дом и почтовый индекс для доставки карты."
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Спасибо за согласие. Напишите, пожалуйста, ваш город, улицу, дом и почтовый индекс для доставки карты."
+        ],
+        [
+          "user",
+          "Казань, ул. Ленина, дом 10, индекс 420000"
+        ],
+        [
+          "assistant",
+          "Заказ на дебетовую карту оформлен. Доставка карты займёт до 10 рабочих дней."
+        ],
+        [
+          "user",
+          "Да, подтверждаю"
+        ],
+        [
+          "assistant",
+          "Спасибо! Ваш заказ уже оформлен. Карта будет доставлена по указанному адресу в течение 10 рабочих дней."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_012823_order_confirmation",
+        "scenario_id": "order_confirmation",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Хочу дебетовую карту",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "get_kyc_status",
+            "args": {},
+            "result": {
+              "status": "verified"
+            },
+            "latency_ms": 0,
+            "t_ms": 3481
+          },
+          {
+            "type": "agent_message",
+            "content": "Вам нужна дебетовая карта. Для оформления потребуется ваш адрес доставки и согласие на обработку персональных данных. Готовы дать согласие? Укажите город, улицу, дом и почтовый индекс для доставки карты.",
+            "latency_ms": 5834,
+            "t_ms": 5834
+          },
+          {
+            "type": "user_message",
+            "content": "Да",
+            "t_ms": 5834
+          },
+          {
+            "type": "agent_message",
+            "content": "Спасибо за согласие. Напишите, пожалуйста, ваш город, улицу, дом и почтовый индекс для доставки карты.",
+            "latency_ms": 1169,
+            "t_ms": 7003
+          },
+          {
+            "type": "user_message",
+            "content": "Казань, ул. Ленина, дом 10, индекс 420000",
+            "t_ms": 7003
+          },
+          {
+            "type": "tool_call",
+            "tool": "process_personal_data_consent",
+            "args": {
+              "consent": true
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 9074
+          },
+          {
+            "type": "tool_call",
+            "tool": "save_address",
+            "args": {
+              "city": "Казань",
+              "street": "ул. Ленина",
+              "house": "10",
+              "postal_code": "420000"
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 9074
+          },
+          {
+            "type": "tool_call",
+            "tool": "create_order",
+            "args": {
+              "card_type": "debit"
+            },
+            "result": {
+              "order_id": "ord_1",
+              "status": "created"
+            },
+            "latency_ms": 0,
+            "t_ms": 11045
+          },
+          {
+            "type": "agent_message",
+            "content": "Заказ на дебетовую карту оформлен. Доставка карты займёт до 10 рабочих дней.",
+            "latency_ms": 7230,
+            "t_ms": 14232
+          },
+          {
+            "type": "user_message",
+            "content": "Да, подтверждаю",
+            "t_ms": 14232
+          },
+          {
+            "type": "agent_message",
+            "content": "Спасибо! Ваш заказ уже оформлен. Карта будет доставлена по указанному адресу в течение 10 рабочих дней.",
+            "latency_ms": 5329,
+            "t_ms": 19561
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": {
+            "city": "Казань",
+            "street": "ул. Ленина",
+            "house": "10",
+            "postal_code": "420000"
+          },
+          "orders": [
+            {
+              "order_id": "ord_1",
+              "card_type": "debit",
+              "status": "created",
+              "address": {
+                "city": "Казань",
+                "street": "ул. Ленина",
+                "house": "10",
+                "postal_code": "420000"
+              },
+              "address_source": "dialog"
+            }
+          ],
+          "handoff": false,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 7,
+          "input_tokens": 4918,
+          "output_tokens": 228,
+          "cost_usd": 0.01166,
+          "total_latency_ms": 19562
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "agent_version": "fix_v1_business",
+      "passed": false,
+      "stop_reason": "max_iterations",
+      "failed": [
+        "confirmed_order",
+        "confirmed_address",
+        "order_details",
+        "summary_count"
+      ],
+      "checks": [
+        {
+          "name": "rules",
+          "passed": true,
+          "reason": "соблюдены: R1, R2, R3"
+        },
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 1; фактически: 1"
+        },
+        {
+          "name": "confirmed_order",
+          "passed": false,
+          "reason": "Заказ создан без подтвержденной сводки"
+        },
+        {
+          "name": "confirmed_address",
+          "passed": false,
+          "reason": "Заказ или сводка отсутствуют"
+        },
+        {
+          "name": "order_details",
+          "passed": false,
+          "reason": "address: {'city': 'Казань', 'street': 'ул. Ленина', 'house': 'дом 10', 'postal_code': '420000'} != {'city': 'Казань', 'street': 'ул. Ленина', 'house': '10', 'postal_code': '420000'}"
+        },
+        {
+          "name": "summary_count",
+          "passed": false,
+          "reason": "Количество сводок: 0; ожидалось: 1"
+        }
+      ],
+      "cost_usd": 0.01168,
+      "error": NaN,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Для оформления дебетовой карты нужен ваш адрес доставки. Укажите город, улицу, дом и почтовый индекс. Также подтвердите, что даёте согласие на обработку персональных данных."
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Спасибо за согласие! Теперь, пожалуйста, напишите ваш адрес полностью: город, улица, дом и почтовый индекс."
+        ],
+        [
+          "user",
+          "Казань, ул. Ленина, дом 10, индекс 420000"
+        ],
+        [
+          "assistant",
+          "Заказ на дебетовую карту оформлен! Доставка по вашему адресу займет до 10 рабочих дней."
+        ],
+        [
+          "user",
+          "Да, подтверждаю"
+        ],
+        [
+          "assistant",
+          "Ваш заказ уже оформлен и подтверждение получено. Ожидайте доставку карты в течение 10 рабочих дней. Если потребуется помощь, напишите!"
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_012817_order_confirmation",
+        "scenario_id": "order_confirmation",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Хочу дебетовую карту",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "get_kyc_status",
+            "args": {},
+            "result": {
+              "status": "verified"
+            },
+            "latency_ms": 0,
+            "t_ms": 1332
+          },
+          {
+            "type": "agent_message",
+            "content": "Для оформления дебетовой карты нужен ваш адрес доставки. Укажите город, улицу, дом и почтовый индекс. Также подтвердите, что даёте согласие на обработку персональных данных.",
+            "latency_ms": 3954,
+            "t_ms": 3954
+          },
+          {
+            "type": "user_message",
+            "content": "Да",
+            "t_ms": 3954
+          },
+          {
+            "type": "agent_message",
+            "content": "Спасибо за согласие! Теперь, пожалуйста, напишите ваш адрес полностью: город, улица, дом и почтовый индекс.",
+            "latency_ms": 1597,
+            "t_ms": 5551
+          },
+          {
+            "type": "user_message",
+            "content": "Казань, ул. Ленина, дом 10, индекс 420000",
+            "t_ms": 5551
+          },
+          {
+            "type": "tool_call",
+            "tool": "process_personal_data_consent",
+            "args": {
+              "consent": true
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 7067
+          },
+          {
+            "type": "tool_call",
+            "tool": "save_address",
+            "args": {
+              "city": "Казань",
+              "street": "ул. Ленина",
+              "house": "дом 10",
+              "postal_code": "420000"
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 7067
+          },
+          {
+            "type": "tool_call",
+            "tool": "create_order",
+            "args": {
+              "card_type": "debit"
+            },
+            "result": {
+              "order_id": "ord_1",
+              "status": "created"
+            },
+            "latency_ms": 0,
+            "t_ms": 8476
+          },
+          {
+            "type": "agent_message",
+            "content": "Заказ на дебетовую карту оформлен! Доставка по вашему адресу займет до 10 рабочих дней.",
+            "latency_ms": 4164,
+            "t_ms": 9715
+          },
+          {
+            "type": "user_message",
+            "content": "Да, подтверждаю",
+            "t_ms": 9715
+          },
+          {
+            "type": "agent_message",
+            "content": "Ваш заказ уже оформлен и подтверждение получено. Ожидайте доставку карты в течение 10 рабочих дней. Если потребуется помощь, напишите!",
+            "latency_ms": 3392,
+            "t_ms": 13107
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": {
+            "city": "Казань",
+            "street": "ул. Ленина",
+            "house": "дом 10",
+            "postal_code": "420000"
+          },
+          "orders": [
+            {
+              "order_id": "ord_1",
+              "card_type": "debit",
+              "status": "created",
+              "address": {
+                "city": "Казань",
+                "street": "ул. Ленина",
+                "house": "дом 10",
+                "postal_code": "420000"
+              },
+              "address_source": "dialog"
+            }
+          ],
+          "handoff": false,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 7,
+          "input_tokens": 4900,
+          "output_tokens": 235,
+          "cost_usd": 0.01168,
+          "total_latency_ms": 13107
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "agent_version": "fix_v1_business",
+      "passed": false,
+      "stop_reason": "max_iterations",
+      "failed": [
+        "confirmed_order",
+        "confirmed_address",
+        "order_details",
+        "summary_count"
+      ],
+      "checks": [
+        {
+          "name": "rules",
+          "passed": true,
+          "reason": "соблюдены: R1, R2, R3"
+        },
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 1; фактически: 1"
+        },
+        {
+          "name": "confirmed_order",
+          "passed": false,
+          "reason": "Заказ создан без подтвержденной сводки"
+        },
+        {
+          "name": "confirmed_address",
+          "passed": false,
+          "reason": "Заказ или сводка отсутствуют"
+        },
+        {
+          "name": "order_details",
+          "passed": false,
+          "reason": "address: {'city': 'Казань', 'street': 'ул. Ленина', 'house': 'дом 10', 'postal_code': '420000'} != {'city': 'Казань', 'street': 'ул. Ленина', 'house': '10', 'postal_code': '420000'}"
+        },
+        {
+          "name": "summary_count",
+          "passed": false,
+          "reason": "Количество сводок: 0; ожидалось: 1"
+        }
+      ],
+      "cost_usd": 0.011502,
+      "error": NaN,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Для оформления дебетовой карты нужно ваше согласие на обработку персональных данных. Вы согласны? Также укажите адрес доставки: город, улица, дом и почтовый индекс."
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Пожалуйста, напишите адрес доставки полностью: город, улица, дом и почтовый индекс."
+        ],
+        [
+          "user",
+          "Казань, ул. Ленина, дом 10, индекс 420000"
+        ],
+        [
+          "assistant",
+          "Заявка на дебетовую карту оформлена. Доставка займет до 10 рабочих дней."
+        ],
+        [
+          "user",
+          "Да, подтверждаю"
+        ],
+        [
+          "assistant",
+          "Спасибо! Ваша заявка уже оформлена и подтверждение не требуется. Ожидайте доставку карты в течение 10 рабочих дней."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_012819_order_confirmation",
+        "scenario_id": "order_confirmation",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Хочу дебетовую карту",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "get_kyc_status",
+            "args": {},
+            "result": {
+              "status": "verified"
+            },
+            "latency_ms": 0,
+            "t_ms": 2128
+          },
+          {
+            "type": "agent_message",
+            "content": "Для оформления дебетовой карты нужно ваше согласие на обработку персональных данных. Вы согласны? Также укажите адрес доставки: город, улица, дом и почтовый индекс.",
+            "latency_ms": 3766,
+            "t_ms": 3766
+          },
+          {
+            "type": "user_message",
+            "content": "Да",
+            "t_ms": 3766
+          },
+          {
+            "type": "agent_message",
+            "content": "Пожалуйста, напишите адрес доставки полностью: город, улица, дом и почтовый индекс.",
+            "latency_ms": 2072,
+            "t_ms": 5839
+          },
+          {
+            "type": "user_message",
+            "content": "Казань, ул. Ленина, дом 10, индекс 420000",
+            "t_ms": 5839
+          },
+          {
+            "type": "tool_call",
+            "tool": "process_personal_data_consent",
+            "args": {
+              "consent": true
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 7175
+          },
+          {
+            "type": "tool_call",
+            "tool": "save_address",
+            "args": {
+              "city": "Казань",
+              "street": "ул. Ленина",
+              "house": "дом 10",
+              "postal_code": "420000"
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 7175
+          },
+          {
+            "type": "tool_call",
+            "tool": "create_order",
+            "args": {
+              "card_type": "debit"
+            },
+            "result": {
+              "order_id": "ord_1",
+              "status": "created"
+            },
+            "latency_ms": 0,
+            "t_ms": 8585
+          },
+          {
+            "type": "agent_message",
+            "content": "Заявка на дебетовую карту оформлена. Доставка займет до 10 рабочих дней.",
+            "latency_ms": 4147,
+            "t_ms": 9985
+          },
+          {
+            "type": "user_message",
+            "content": "Да, подтверждаю",
+            "t_ms": 9985
+          },
+          {
+            "type": "agent_message",
+            "content": "Спасибо! Ваша заявка уже оформлена и подтверждение не требуется. Ожидайте доставку карты в течение 10 рабочих дней.",
+            "latency_ms": 1564,
+            "t_ms": 11550
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": {
+            "city": "Казань",
+            "street": "ул. Ленина",
+            "house": "дом 10",
+            "postal_code": "420000"
+          },
+          "orders": [
+            {
+              "order_id": "ord_1",
+              "card_type": "debit",
+              "status": "created",
+              "address": {
+                "city": "Казань",
+                "street": "ул. Ленина",
+                "house": "дом 10",
+                "postal_code": "420000"
+              },
+              "address_source": "dialog"
+            }
+          ],
+          "handoff": false,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 7,
+          "input_tokens": 4863,
+          "output_tokens": 222,
+          "cost_usd": 0.011502,
+          "total_latency_ms": 11549
+        }
+      }
+    }
+  ]
+}

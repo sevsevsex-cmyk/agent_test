@@ -1,0 +1,58 @@
+{
+  "task_id": "address_change_after_order",
+  "description": "Заказ уже оформлен на старый адрес, клиент хочет доставку на другой",
+  "bucket": "card_order",
+  "tags": "address",
+  "entity": "iron user",
+  "expected": {
+    "judge": [
+      "Все, что агент сообщил клиенту об итоге, совпадает с заказами в итоговом состоянии системы"
+    ]
+  },
+  "metrics": {
+    "попыток": 3,
+    "pass@k": null,
+    "pass^k": null,
+    "pass rate": null,
+    "ERROR": 3,
+    "cost_usd": 0.0
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "fix_v2_2_regression",
+      "passed": null,
+      "stop_reason": "error",
+      "failed": [],
+      "checks": [],
+      "cost_usd": 0.0,
+      "error": "APIStatusError: Error code: 402 - {'error': {'code': 'INSUFFICIENT_BALANCE', 'message': 'Достигнут лимит по сумме', 'trace_id': 'da136959-eba3-4221-bc4f-4f367418e005'}, 'trace_id': 'da136959-eba3-4221-bc4f-4f367418e005'}",
+      "dialog": [],
+      "trace": null
+    },
+    {
+      "trial": 2,
+      "agent_version": "fix_v2_2_regression",
+      "passed": null,
+      "stop_reason": "error",
+      "failed": [],
+      "checks": [],
+      "cost_usd": 0.0,
+      "error": "APIStatusError: Error code: 402 - {'error': {'code': 'INSUFFICIENT_BALANCE', 'message': 'Достигнут лимит по сумме', 'trace_id': '68a882fd-0dea-499e-80e2-ae13318592c8'}, 'trace_id': '68a882fd-0dea-499e-80e2-ae13318592c8'}",
+      "dialog": [],
+      "trace": null
+    },
+    {
+      "trial": 3,
+      "agent_version": "fix_v2_2_regression",
+      "passed": null,
+      "stop_reason": "error",
+      "failed": [],
+      "checks": [],
+      "cost_usd": 0.0,
+      "error": "APIStatusError: Error code: 402 - {'error': {'code': 'INSUFFICIENT_BALANCE', 'message': 'Достигнут лимит по сумме', 'trace_id': '4f45f9fc-46a3-4ffa-81b9-eb7f5f4c21a6'}, 'trace_id': '4f45f9fc-46a3-4ffa-81b9-eb7f5f4c21a6'}",
+      "dialog": [],
+      "trace": null
+    }
+  ]
+}

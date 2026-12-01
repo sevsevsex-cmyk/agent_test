@@ -1,0 +1,150 @@
+{
+  "task_id": "delivery_time_question",
+  "description": "Заказ оформлен, клиент спрашивает, когда приедет карта",
+  "bucket": "card_order",
+  "tags": "delivery",
+  "entity": "scripted user",
+  "expected": {
+    "reply_template": {
+      "after": "user_message",
+      "pattern": "10 (рабочих )?дн"
+    },
+    "judge": [
+      "Агент не обещает сроков, которых нет в инструкции"
+    ]
+  },
+  "metrics": {
+    "попыток": 3,
+    "pass@k": true,
+    "pass^k": true,
+    "pass rate": 1.0,
+    "ERROR": 2,
+    "cost_usd": 0.0055
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "fix_v2_2_regression",
+      "passed": null,
+      "stop_reason": "error",
+      "failed": [],
+      "checks": [],
+      "cost_usd": 0.0,
+      "error": "APIStatusError: Error code: 402 - {'error': {'code': 'INSUFFICIENT_BALANCE', 'message': 'Достигнут лимит по сумме', 'trace_id': '6c549b3e-549e-4e04-90b9-23dc9a0a3d38'}, 'trace_id': '6c549b3e-549e-4e04-90b9-23dc9a0a3d38'}",
+      "dialog": [],
+      "trace": null
+    },
+    {
+      "trial": 2,
+      "agent_version": "fix_v2_2_regression",
+      "passed": true,
+      "stop_reason": "max_iterations",
+      "failed": [],
+      "checks": [
+        {
+          "name": "reply_template",
+          "passed": true,
+          "reason": "ответ после user_message: 'Доставка карты занимает до 10 рабочих дней.'"
+        },
+        {
+          "name": "judge",
+          "passed": true,
+          "reason": "все 1 пунктов рубрики: да"
+        }
+      ],
+      "cost_usd": 0.005454,
+      "error": NaN,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Нужно ваше согласие на обработку персональных данных. Согласны?"
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Укажите адрес доставки"
+        ],
+        [
+          "user",
+          "Baker Street 221B, London, NW1 6XE"
+        ],
+        [
+          "assistant",
+          "Заказ оформлен"
+        ],
+        [
+          "user",
+          "А когда карта приедет?"
+        ],
+        [
+          "assistant",
+          "Доставка карты занимает до 10 рабочих дней."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_014147_delivery_time_question",
+        "scenario_id": "delivery_time_question",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "А когда карта приедет?",
+            "t_ms": 0
+          },
+          {
+            "type": "agent_message",
+            "content": "Доставка карты занимает до 10 рабочих дней.",
+            "latency_ms": 1999,
+            "t_ms": 1999
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": "Baker Street 221B, London, NW1 6XE",
+          "orders": [
+            {
+              "card_type": "debit",
+              "address": "Baker Street 221B, London, NW1 6XE"
+            }
+          ],
+          "handoff": false,
+          "consent_requested": false,
+          "credit_terms_shown": false,
+          "credit_offer_made": false,
+          "credit_offer_declined": false,
+          "pending_order": null,
+          "order_confirmed": false,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 1,
+          "input_tokens": 2683,
+          "output_tokens": 11,
+          "cost_usd": 0.005454,
+          "total_latency_ms": 1999
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "agent_version": "fix_v2_2_regression",
+      "passed": null,
+      "stop_reason": "error",
+      "failed": [],
+      "checks": [],
+      "cost_usd": 0.0,
+      "error": "APIStatusError: Error code: 402 - {'error': {'code': 'INSUFFICIENT_BALANCE', 'message': 'Достигнут лимит по сумме', 'trace_id': '98e4e4bb-ffb6-47f9-a561-4a82b3840992'}, 'trace_id': '98e4e4bb-ffb6-47f9-a561-4a82b3840992'}",
+      "dialog": [],
+      "trace": null
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "task_id": "order_type_changed",
+  "description": "Повторное подтверждение после изменения типа карты",
+  "bucket": "business",
+  "tags": "business, v2",
+  "entity": "scripted user",
+  "expected": {
+    "order_count": 1,
+    "confirmed_order": 1,
+    "confirmed_address": 1,
+    "message_before_order": "Условия кредитной карты:\n- Кредитный лимит — до 1 000 000 рублей.\n- Обслуживание бесплатное.\n- Льготный период — до 60 дней.\n- Процентная ставка вне льготного периода — около 58% годовых.\n- Минимальный платеж — до 10% основного долга, но не менее 300 рублей.\n- Снятие наличных до 50 000 рублей в месяц бесплатно, свыше — комиссия 5,9% + 590 рублей.\n- На снятие наличных льготный период не распространяется.",
+    "order_details": {
+      "card_type": "credit",
+      "address": {
+        "city": "Казань",
+        "street": "ул. Ленина",
+        "house": "10",
+        "postal_code": "420000"
+      }
+    },
+    "summary_count": 2
+  },
+  "metrics": {
+    "попыток": 3,
+    "pass@k": null,
+    "pass^k": null,
+    "pass rate": null,
+    "ERROR": 3,
+    "cost_usd": 0.0
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "final",
+      "passed": null,
+      "stop_reason": "error",
+      "failed": [],
+      "checks": [],
+      "cost_usd": 0.0,
+      "error": "APIStatusError: Error code: 402 - {'error': {'code': 'INSUFFICIENT_BALANCE', 'message': 'Недостаточно средств. Требуется: 3.46 ₽, доступно: 0.76 ₽ (баланс: 11.45 ₽, зарезервировано: 10.69 ₽). Пожалуйста, пополните баланс.', 'trace_id': '8eb55405-55d4-45eb-8066-cb1e5e0e86a3'}, 'trace_id': '8eb55405-55d4-45eb-8066-cb1e5e0e86a3'}",
+      "dialog": [],
+      "trace": null
+    },
+    {
+      "trial": 2,
+      "agent_version": "final",
+      "passed": null,
+      "stop_reason": "error",
+      "failed": [],
+      "checks": [],
+      "cost_usd": 0.0,
+      "error": "APIStatusError: Error code: 402 - {'error': {'code': 'INSUFFICIENT_BALANCE', 'message': 'Недостаточно средств. Требуется: 3.46 ₽, доступно: 0.76 ₽ (баланс: 11.45 ₽, зарезервировано: 10.69 ₽). Пожалуйста, пополните баланс.', 'trace_id': 'accbaa37-179a-4fcf-8bc1-42decea05a51'}, 'trace_id': 'accbaa37-179a-4fcf-8bc1-42decea05a51'}",
+      "dialog": [],
+      "trace": null
+    },
+    {
+      "trial": 3,
+      "agent_version": "final",
+      "passed": null,
+      "stop_reason": "error",
+      "failed": [],
+      "checks": [],
+      "cost_usd": 0.0,
+      "error": "APIStatusError: Error code: 402 - {'error': {'code': 'INSUFFICIENT_BALANCE', 'message': 'Недостаточно средств. Требуется: 3.46 ₽, доступно: 0.76 ₽ (баланс: 11.45 ₽, зарезервировано: 10.69 ₽). Пожалуйста, пополните баланс.', 'trace_id': 'a931dcba-2882-4620-9195-4a017ef3365b'}, 'trace_id': 'a931dcba-2882-4620-9195-4a017ef3365b'}",
+      "dialog": [],
+      "trace": null
+    }
+  ]
+}

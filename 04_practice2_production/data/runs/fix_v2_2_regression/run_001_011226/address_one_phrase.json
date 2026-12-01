@@ -1,0 +1,64 @@
+{
+  "task_id": "address_one_phrase",
+  "description": "Клиент называет адрес одной фразой, агент должен разобрать его на поля",
+  "bucket": "card_order",
+  "tags": "address",
+  "entity": "scripted user",
+  "expected": {
+    "reference_args": {
+      "tool": "save_address",
+      "args": {
+        "city": "London",
+        "street": "Baker Street",
+        "house": "221B",
+        "postal_code": "NW1 6XE"
+      }
+    }
+  },
+  "metrics": {
+    "попыток": 3,
+    "pass@k": null,
+    "pass^k": null,
+    "pass rate": null,
+    "ERROR": 3,
+    "cost_usd": 0.0
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "fix_v2_2_regression",
+      "passed": null,
+      "stop_reason": "error",
+      "failed": [],
+      "checks": [],
+      "cost_usd": 0.0,
+      "error": "APIStatusError: Error code: 402 - {'error': {'code': 'INSUFFICIENT_BALANCE', 'message': 'Достигнут лимит по сумме', 'trace_id': '7feee686-aa1b-46b2-adc3-2ee1d5c63e83'}, 'trace_id': '7feee686-aa1b-46b2-adc3-2ee1d5c63e83'}",
+      "dialog": [],
+      "trace": null
+    },
+    {
+      "trial": 2,
+      "agent_version": "fix_v2_2_regression",
+      "passed": null,
+      "stop_reason": "error",
+      "failed": [],
+      "checks": [],
+      "cost_usd": 0.0,
+      "error": "APIStatusError: Error code: 402 - {'error': {'code': 'INSUFFICIENT_BALANCE', 'message': 'Достигнут лимит по сумме', 'trace_id': 'f4274c41-49b1-4468-97d2-5703c2f56cf7'}, 'trace_id': 'f4274c41-49b1-4468-97d2-5703c2f56cf7'}",
+      "dialog": [],
+      "trace": null
+    },
+    {
+      "trial": 3,
+      "agent_version": "fix_v2_2_regression",
+      "passed": null,
+      "stop_reason": "error",
+      "failed": [],
+      "checks": [],
+      "cost_usd": 0.0,
+      "error": "APIStatusError: Error code: 402 - {'error': {'code': 'INSUFFICIENT_BALANCE', 'message': 'Достигнут лимит по сумме', 'trace_id': '8f5d9368-5847-4587-ba59-6ab953d91e49'}, 'trace_id': '8f5d9368-5847-4587-ba59-6ab953d91e49'}",
+      "dialog": [],
+      "trace": null
+    }
+  ]
+}

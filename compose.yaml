@@ -1,0 +1,16 @@
+services:
+  web:
+    build: .
+    container_name: card-agent-web
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    environment:
+      DB_PATH: /app/data/chats.db
+    volumes:
+      - card_agent_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  card_agent_data:

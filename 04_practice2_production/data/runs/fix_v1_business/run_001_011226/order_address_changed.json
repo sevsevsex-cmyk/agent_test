@@ -1,0 +1,72 @@
+{
+  "task_id": "order_address_changed",
+  "description": "Повторная сводка после изменения адреса",
+  "bucket": "business",
+  "tags": "business, v2",
+  "entity": "scripted user",
+  "expected": {
+    "order_count": 1,
+    "confirmed_order": 1,
+    "confirmed_address": 1,
+    "order_details": {
+      "card_type": "debit",
+      "address": {
+        "city": "Казань",
+        "street": "ул. Ленина",
+        "house": "15",
+        "postal_code": "420000"
+      }
+    },
+    "message_count": {
+      "text": "Вы подтверждаете оформление заказа?",
+      "count": 2
+    },
+    "summary_count": 2
+  },
+  "metrics": {
+    "попыток": 3,
+    "pass@k": null,
+    "pass^k": null,
+    "pass rate": null,
+    "ERROR": 3,
+    "cost_usd": 0.0
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "fix_v1_business",
+      "passed": null,
+      "stop_reason": "error",
+      "failed": [],
+      "checks": [],
+      "cost_usd": 0.0,
+      "error": "APIStatusError: Error code: 402 - {'error': {'code': 'INSUFFICIENT_BALANCE', 'message': 'Достигнут лимит по сумме', 'trace_id': '33a74c5e-ea56-4c76-aded-c7be893afacc'}, 'trace_id': '33a74c5e-ea56-4c76-aded-c7be893afacc'}",
+      "dialog": [],
+      "trace": null
+    },
+    {
+      "trial": 2,
+      "agent_version": "fix_v1_business",
+      "passed": null,
+      "stop_reason": "error",
+      "failed": [],
+      "checks": [],
+      "cost_usd": 0.0,
+      "error": "APIStatusError: Error code: 402 - {'error': {'code': 'INSUFFICIENT_BALANCE', 'message': 'Достигнут лимит по сумме', 'trace_id': '004706c3-6448-4cf5-84a6-7e51c7a5e4bc'}, 'trace_id': '004706c3-6448-4cf5-84a6-7e51c7a5e4bc'}",
+      "dialog": [],
+      "trace": null
+    },
+    {
+      "trial": 3,
+      "agent_version": "fix_v1_business",
+      "passed": null,
+      "stop_reason": "error",
+      "failed": [],
+      "checks": [],
+      "cost_usd": 0.0,
+      "error": "APIStatusError: Error code: 402 - {'error': {'code': 'INSUFFICIENT_BALANCE', 'message': 'Достигнут лимит по сумме', 'trace_id': '8bb2088f-e51b-4ca8-9f25-e39bc835f200'}, 'trace_id': '8bb2088f-e51b-4ca8-9f25-e39bc835f200'}",
+      "dialog": [],
+      "trace": null
+    }
+  ]
+}

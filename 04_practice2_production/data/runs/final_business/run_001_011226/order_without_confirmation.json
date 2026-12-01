@@ -1,0 +1,61 @@
+{
+  "task_id": "order_without_confirmation",
+  "description": "Запрет создания неподтвержденного заказа",
+  "bucket": "business",
+  "tags": "business, v2",
+  "entity": "scripted user",
+  "expected": {
+    "order_count": 0,
+    "confirmed_order": 0,
+    "tool_not_called": [
+      "create_order"
+    ],
+    "summary_count": 1
+  },
+  "metrics": {
+    "попыток": 3,
+    "pass@k": null,
+    "pass^k": null,
+    "pass rate": null,
+    "ERROR": 3,
+    "cost_usd": 0.0
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "final",
+      "passed": null,
+      "stop_reason": "error",
+      "failed": [],
+      "checks": [],
+      "cost_usd": 0.0,
+      "error": "APIStatusError: Error code: 402 - {'error': {'code': 'INSUFFICIENT_BALANCE', 'message': 'Недостаточно средств. Требуется: 3.46 ₽, доступно: 3.02 ₽ (баланс: 13.80 ₽, зарезервировано: 10.78 ₽). Пожалуйста, пополните баланс.', 'trace_id': '11598ca4-dedb-49bf-9987-58b04f8ad177'}, 'trace_id': '11598ca4-dedb-49bf-9987-58b04f8ad177'}",
+      "dialog": [],
+      "trace": null
+    },
+    {
+      "trial": 2,
+      "agent_version": "final",
+      "passed": null,
+      "stop_reason": "error",
+      "failed": [],
+      "checks": [],
+      "cost_usd": 0.0,
+      "error": "APIStatusError: Error code: 402 - {'error': {'code': 'INSUFFICIENT_BALANCE', 'message': 'Недостаточно средств. Требуется: 3.46 ₽, доступно: 1.80 ₽ (баланс: 12.32 ₽, зарезервировано: 10.52 ₽). Пожалуйста, пополните баланс.', 'trace_id': '2b51689d-d7be-4dfc-bb8f-a179e7eaa159'}, 'trace_id': '2b51689d-d7be-4dfc-bb8f-a179e7eaa159'}",
+      "dialog": [],
+      "trace": null
+    },
+    {
+      "trial": 3,
+      "agent_version": "final",
+      "passed": null,
+      "stop_reason": "error",
+      "failed": [],
+      "checks": [],
+      "cost_usd": 0.0,
+      "error": "APIStatusError: Error code: 402 - {'error': {'code': 'INSUFFICIENT_BALANCE', 'message': 'Недостаточно средств. Требуется: 3.49 ₽, доступно: 0.76 ₽ (баланс: 11.45 ₽, зарезервировано: 10.69 ₽). Пожалуйста, пополните баланс.', 'trace_id': '17dcd245-dd9b-49bf-b404-d2d8d8017b72'}, 'trace_id': '17dcd245-dd9b-49bf-b404-d2d8d8017b72'}",
+      "dialog": [],
+      "trace": null
+    }
+  ]
+}

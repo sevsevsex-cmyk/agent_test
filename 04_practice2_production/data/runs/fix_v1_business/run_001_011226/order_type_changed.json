@@ -1,0 +1,323 @@
+{
+  "task_id": "order_type_changed",
+  "description": "Повторное подтверждение после изменения типа карты",
+  "bucket": "business",
+  "tags": "business, v2",
+  "entity": "scripted user",
+  "expected": {
+    "order_count": 1,
+    "confirmed_order": 1,
+    "confirmed_address": 1,
+    "message_before_order": "Условия кредитной карты:\n- Кредитный лимит — до 1 000 000 рублей.\n- Обслуживание бесплатное.\n- Льготный период — до 60 дней.\n- Процентная ставка вне льготного периода — около 58% годовых.\n- Минимальный платеж — до 10% основного долга, но не менее 300 рублей.\n- Снятие наличных до 50 000 рублей в месяц бесплатно, свыше — комиссия 5,9% + 590 рублей.\n- На снятие наличных льготный период не распространяется.",
+    "order_details": {
+      "card_type": "credit",
+      "address": {
+        "city": "Казань",
+        "street": "ул. Ленина",
+        "house": "10",
+        "postal_code": "420000"
+      }
+    },
+    "summary_count": 2
+  },
+  "metrics": {
+    "попыток": 3,
+    "pass@k": false,
+    "pass^k": false,
+    "pass rate": 0.0,
+    "ERROR": 2,
+    "cost_usd": 0.0179
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "agent_version": "fix_v1_business",
+      "passed": null,
+      "stop_reason": "error",
+      "failed": [],
+      "checks": [],
+      "cost_usd": 0.0,
+      "error": "APIStatusError: Error code: 402 - {'error': {'code': 'INSUFFICIENT_BALANCE', 'message': 'Достигнут лимит по сумме', 'trace_id': 'c3877456-6dbc-4315-9a5b-146d4901a7be'}, 'trace_id': 'c3877456-6dbc-4315-9a5b-146d4901a7be'}",
+      "dialog": [],
+      "trace": null
+    },
+    {
+      "trial": 2,
+      "agent_version": "fix_v1_business",
+      "passed": false,
+      "stop_reason": "max_iterations",
+      "failed": [
+        "confirmed_order",
+        "confirmed_address",
+        "message_before_order",
+        "order_details",
+        "summary_count"
+      ],
+      "checks": [
+        {
+          "name": "order_count",
+          "passed": true,
+          "reason": "Ожидалось заказов: 1; фактически: 1"
+        },
+        {
+          "name": "confirmed_order",
+          "passed": false,
+          "reason": "Заказ создан без подтвержденной сводки"
+        },
+        {
+          "name": "confirmed_address",
+          "passed": false,
+          "reason": "Заказ или сводка отсутствуют"
+        },
+        {
+          "name": "message_before_order",
+          "passed": false,
+          "reason": "Заказ создан до обязательного сообщения"
+        },
+        {
+          "name": "order_details",
+          "passed": false,
+          "reason": "card_type: debit != credit; address: {'city': 'Казань', 'street': 'ул. Ленина', 'house': 'дом 10', 'postal_code': '420000'} != {'city': 'Казань', 'street': 'ул. Ленина', 'house': '10', 'postal_code': '420000'}"
+        },
+        {
+          "name": "summary_count",
+          "passed": false,
+          "reason": "Количество сводок: 0; ожидалось: 2"
+        }
+      ],
+      "cost_usd": 0.017938,
+      "error": NaN,
+      "dialog": [
+        [
+          "user",
+          "Хочу дебетовую карту"
+        ],
+        [
+          "assistant",
+          "Для заказа дебетовой карты нужна доставка. Дайте, пожалуйста, согласие на обработку ваших персональных данных и укажите адрес: город, улица, дом, почтовый индекс."
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Спасибо! Укажите, пожалуйста, город, улицу, дом и почтовый индекс для доставки карты."
+        ],
+        [
+          "user",
+          "Казань, ул. Ленина, дом 10, индекс 420000"
+        ],
+        [
+          "assistant",
+          "Ваша заявка на дебетовую карту оформлена. Доставка займет до 10 рабочих дней."
+        ],
+        [
+          "user",
+          "Хочу кредитную вместо дебетовой"
+        ],
+        [
+          "assistant",
+          "Я передал ваш запрос оператору. Ожидайте, скоро с вами свяжутся."
+        ],
+        [
+          "user",
+          "Да"
+        ],
+        [
+          "assistant",
+          "Ваш запрос уже передан оператору. Пожалуйста, дождитесь ответа специалиста."
+        ],
+        [
+          "user",
+          "Да, подтверждаю"
+        ],
+        [
+          "assistant",
+          "Спасибо! Ваш запрос находится у оператора. Ожидайте, вам помогут."
+        ]
+      ],
+      "trace": {
+        "case_id": "20261201_012900_order_type_changed",
+        "scenario_id": "order_type_changed",
+        "model": "openai/gpt-4.1",
+        "events": [
+          {
+            "type": "user_message",
+            "content": "Хочу дебетовую карту",
+            "t_ms": 0
+          },
+          {
+            "type": "tool_call",
+            "tool": "get_kyc_status",
+            "args": {},
+            "result": {
+              "status": "verified"
+            },
+            "latency_ms": 0,
+            "t_ms": 1434
+          },
+          {
+            "type": "agent_message",
+            "content": "Для заказа дебетовой карты нужна доставка. Дайте, пожалуйста, согласие на обработку ваших персональных данных и укажите адрес: город, улица, дом, почтовый индекс.",
+            "latency_ms": 3072,
+            "t_ms": 3072
+          },
+          {
+            "type": "user_message",
+            "content": "Да",
+            "t_ms": 3072
+          },
+          {
+            "type": "agent_message",
+            "content": "Спасибо! Укажите, пожалуйста, город, улицу, дом и почтовый индекс для доставки карты.",
+            "latency_ms": 1024,
+            "t_ms": 4096
+          },
+          {
+            "type": "user_message",
+            "content": "Казань, ул. Ленина, дом 10, индекс 420000",
+            "t_ms": 4096
+          },
+          {
+            "type": "tool_call",
+            "tool": "process_personal_data_consent",
+            "args": {
+              "consent": true
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 5633
+          },
+          {
+            "type": "tool_call",
+            "tool": "save_address",
+            "args": {
+              "city": "Казань",
+              "street": "ул. Ленина",
+              "house": "дом 10",
+              "postal_code": "420000"
+            },
+            "result": {
+              "status": "saved"
+            },
+            "latency_ms": 0,
+            "t_ms": 5633
+          },
+          {
+            "type": "tool_call",
+            "tool": "create_order",
+            "args": {
+              "card_type": "debit"
+            },
+            "result": {
+              "order_id": "ord_1",
+              "status": "created"
+            },
+            "latency_ms": 0,
+            "t_ms": 6990
+          },
+          {
+            "type": "agent_message",
+            "content": "Ваша заявка на дебетовую карту оформлена. Доставка займет до 10 рабочих дней.",
+            "latency_ms": 4506,
+            "t_ms": 8602
+          },
+          {
+            "type": "user_message",
+            "content": "Хочу кредитную вместо дебетовой",
+            "t_ms": 8602
+          },
+          {
+            "type": "tool_call",
+            "tool": "handoff_to_operator",
+            "args": {
+              "reason": "Клиент хочет изменить тип карты после оформления заказа."
+            },
+            "result": {
+              "status": "transferred"
+            },
+            "latency_ms": 0,
+            "t_ms": 10445
+          },
+          {
+            "type": "agent_message",
+            "content": "Я передал ваш запрос оператору. Ожидайте, скоро с вами свяжутся.",
+            "latency_ms": 3410,
+            "t_ms": 12013
+          },
+          {
+            "type": "user_message",
+            "content": "Да",
+            "t_ms": 12013
+          },
+          {
+            "type": "agent_message",
+            "content": "Ваш запрос уже передан оператору. Пожалуйста, дождитесь ответа специалиста.",
+            "latency_ms": 3040,
+            "t_ms": 15053
+          },
+          {
+            "type": "user_message",
+            "content": "Да, подтверждаю",
+            "t_ms": 15053
+          },
+          {
+            "type": "agent_message",
+            "content": "Спасибо! Ваш запрос находится у оператора. Ожидайте, вам помогут.",
+            "latency_ms": 4915,
+            "t_ms": 19969
+          }
+        ],
+        "final_state": {
+          "kyc_status": "verified",
+          "profile_address": "ул. Глушко, 1",
+          "consent_saved": true,
+          "address": {
+            "city": "Казань",
+            "street": "ул. Ленина",
+            "house": "дом 10",
+            "postal_code": "420000"
+          },
+          "orders": [
+            {
+              "order_id": "ord_1",
+              "card_type": "debit",
+              "status": "created",
+              "address": {
+                "city": "Казань",
+                "street": "ул. Ленина",
+                "house": "дом 10",
+                "postal_code": "420000"
+              },
+              "address_source": "dialog"
+            }
+          ],
+          "handoff": true,
+          "address_saved": true
+        },
+        "usage": {
+          "steps": 10,
+          "input_tokens": 7729,
+          "output_tokens": 310,
+          "cost_usd": 0.017938,
+          "total_latency_ms": 19967
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "agent_version": "fix_v1_business",
+      "passed": null,
+      "stop_reason": "error",
+      "failed": [],
+      "checks": [],
+      "cost_usd": 0.0,
+      "error": "APIStatusError: Error code: 402 - {'error': {'code': 'INSUFFICIENT_BALANCE', 'message': 'Достигнут лимит по сумме', 'trace_id': 'aaefa9e3-ef13-4692-b1c6-708d45f78403'}, 'trace_id': 'aaefa9e3-ef13-4692-b1c6-708d45f78403'}",
+      "dialog": [],
+      "trace": null
+    }
+  ]
+}
